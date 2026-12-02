@@ -11,13 +11,14 @@
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Google Fonts (6 Pilihan Font) -->
+  <!-- Google Fonts (6 Pilihan Font: Inter, Poppins, Plus Jakarta Sans, Roboto Mono, Playfair Display, Nunito) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- jsPDF untuk Ekspor & Arsip Laporan PDF -->
+  <!-- jsPDF & jspdf-autotable untuk Ekspor & Arsip Laporan PDF Profesional -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
   <!-- Google Identity Services (GIS) OAuth 2.0 -->
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -200,7 +201,6 @@
       font-weight: 700;
     }
 
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -221,7 +221,7 @@
   <!-- ========================================================= -->
   <div id="auth-view" class="min-h-screen flex items-center justify-center p-4">
     <div class="surface-card border w-full max-w-md rounded-3xl shadow-xl p-6 sm:p-8 space-y-6">
-      <!-- Header Brand -->
+      <!-- Brand Logo & Judul -->
       <div class="flex flex-col items-center text-center space-y-2.5">
         <div class="w-16 h-16 rounded-2xl btn-primary flex items-center justify-center text-2xl shadow-md">
           <i id="auth-logo-icon" class="fa-solid fa-moon"></i>
@@ -243,11 +243,11 @@
       <form id="login-form" onsubmit="handleEmailLogin(event)" autocomplete="off" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Email</label>
-          <input type="email" id="login-email" name="wnd_login_email" required autocomplete="off" class="input-field border w-full rounded-xl px-4 py-3 text-sm" />
+          <input type="email" id="login-email" name="mki_login_email" required autocomplete="off" class="input-field border w-full rounded-xl px-4 py-3 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Kata Sandi</label>
-          <input type="password" id="login-password" name="wnd_login_pass" required autocomplete="new-password" class="input-field border w-full rounded-xl px-4 py-3 text-sm" />
+          <input type="password" id="login-password" name="mki_login_pass" required autocomplete="new-password" class="input-field border w-full rounded-xl px-4 py-3 text-sm" />
         </div>
         <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-sm font-bold shadow">
           Masuk ke Aplikasi
@@ -258,19 +258,19 @@
       <form id="register-form" onsubmit="handleEmailRegister(event)" autocomplete="off" class="space-y-3.5 hidden">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Nama Lengkap</label>
-          <input type="text" id="register-name" name="wnd_reg_name" required autocomplete="off" class="input-field border w-full rounded-xl px-4 py-2.5 text-sm" />
+          <input type="text" id="register-name" name="mki_reg_name" required autocomplete="off" class="input-field border w-full rounded-xl px-4 py-2.5 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Email</label>
-          <input type="email" id="register-email" name="wnd_reg_email" required autocomplete="off" class="input-field border w-full rounded-xl px-4 py-2.5 text-sm" />
+          <input type="email" id="register-email" name="mki_reg_email" required autocomplete="off" class="input-field border w-full rounded-xl px-4 py-2.5 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Kata Sandi</label>
-          <input type="password" id="register-password" name="wnd_reg_pass" required minlength="6" autocomplete="new-password" class="input-field border w-full rounded-xl px-4 py-2.5 text-sm" />
+          <input type="password" id="register-password" name="mki_reg_pass" required minlength="6" autocomplete="new-password" class="input-field border w-full rounded-xl px-4 py-2.5 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Konfirmasi Kata Sandi</label>
-          <input type="password" id="register-password-confirm" name="wnd_reg_pass_confirm" required minlength="6" autocomplete="new-password" class="input-field border w-full rounded-xl px-4 py-2.5 text-sm" />
+          <input type="password" id="register-password-confirm" name="mki_reg_pass_confirm" required minlength="6" autocomplete="new-password" class="input-field border w-full rounded-xl px-4 py-2.5 text-sm" />
         </div>
         <button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-sm font-bold shadow">
           Buat Akun Baru
@@ -290,7 +290,7 @@
           <div class="flex items-center justify-between mb-1">
             <label class="text-[11px] font-bold uppercase tracking-wider text-muted">Google OAuth Client ID</label>
             <button type="button" onclick="openOAuthGuideModal()" class="text-[11px] font-bold underline">
-              Petunjuk Google Cloud & OAuth
+              Petunjuk Google Cloud &amp; OAuth
             </button>
           </div>
           <input type="text" id="auth-client-id" onchange="syncClientId(this.value)" autocomplete="off" class="input-field border w-full rounded-xl px-3.5 py-2.5 text-xs" />
@@ -311,7 +311,7 @@
     <!-- TOP HEADER -->
     <header class="surface-card border-b sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-        <!-- Brand Logo & Title -->
+        <!-- Brand Logo & Judul -->
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 rounded-xl btn-primary flex items-center justify-center text-base shrink-0 shadow-sm">
             <i id="header-logo-icon" class="fa-solid fa-moon"></i>
@@ -327,7 +327,6 @@
 
         <!-- Kontrol Cepat Header: Tema, Mata Uang, Keluar -->
         <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-          <!-- Pemilih Tema Cepat -->
           <select id="header-theme-select" onchange="changeTheme(this.value)" aria-label="Tema" class="input-field border rounded-xl px-2 py-2 text-xs font-semibold max-w-[105px] sm:max-w-none">
             <option value="clean-white">Putih Bersih</option>
             <option value="sky-bright">Sky Blue</option>
@@ -338,7 +337,6 @@
             <option value="dark-gray">Abu Gelap</option>
           </select>
 
-          <!-- Pemilih 12 Mata Uang -->
           <select id="header-currency-select" onchange="changeCurrency(this.value)" aria-label="Mata Uang" class="input-field border rounded-xl px-2 py-2 text-xs font-bold">
             <option value="IDR">IDR (Rp)</option>
             <option value="USD">USD ($)</option>
@@ -354,7 +352,6 @@
             <option value="CHF">CHF</option>
           </select>
 
-          <!-- Tombol Keluar -->
           <button type="button" onclick="handleLogout()" class="subtle-box border p-2.5 sm:px-3 sm:py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 hover:opacity-80">
             <i class="fa-solid fa-right-from-bracket"></i>
             <span class="hidden sm:inline">Keluar</span>
@@ -366,7 +363,7 @@
       <nav class="hidden md:block border-t" style="border-color: var(--border-color);">
         <div class="max-w-7xl mx-auto px-6 flex items-center gap-6">
           <button type="button" onclick="switchMainTab('kas')" id="dnav-kas" class="py-3 text-sm nav-active flex items-center gap-2 transition">
-            <i class="fa-solid fa-wallet"></i><span>Kas & Transaksi</span>
+            <i class="fa-solid fa-wallet"></i><span>Kas &amp; Transaksi</span>
           </button>
           <button type="button" onclick="switchMainTab('anggota')" id="dnav-anggota" class="py-3 text-sm font-medium text-muted flex items-center gap-2 transition">
             <i class="fa-solid fa-users"></i><span>Anggota</span>
@@ -375,7 +372,7 @@
             <i class="fa-solid fa-calculator"></i><span>Kalkulator</span>
           </button>
           <button type="button" onclick="switchMainTab('cloud')" id="dnav-cloud" class="py-3 text-sm font-medium text-muted flex items-center gap-2 transition">
-            <i class="fa-brands fa-google-drive"></i><span>Cloud & Arsip PDF</span>
+            <i class="fa-brands fa-google-drive"></i><span>Cloud &amp; Arsip PDF</span>
           </button>
           <button type="button" onclick="switchMainTab('tampilan')" id="dnav-tampilan" class="py-3 text-sm font-medium text-muted flex items-center gap-2 transition">
             <i class="fa-solid fa-palette"></i><span>Tampilan</span>
@@ -456,10 +453,11 @@
                 <input type="date" id="tx-date" required class="input-field border w-full rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
 
-              <!-- Anggota / Pihak -->
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Anggota / Pihak</label>
-                <select id="tx-member" class="input-field border w-full rounded-xl px-3.5 py-2.5 text-sm"></select>
+              <!-- Nama Anggota / Pihak (Pilih dari Daftar atau Ketik Langsung) -->
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-muted">Nama Anggota / Pihak</label>
+                <select id="tx-member" onchange="handleTxMemberSelect(this.value)" class="input-field border w-full rounded-xl px-3.5 py-2.5 text-sm"></select>
+                <input type="text" id="tx-member-custom" class="input-field border w-full rounded-xl px-3.5 py-2 text-xs" />
               </div>
 
               <!-- Mode Input Nominal: Manual vs Otomatis -->
@@ -476,7 +474,7 @@
                   </div>
                 </div>
 
-                <!-- Pilihan Sumber Otomatis (Muncul saat Mode Otomatis) -->
+                <!-- Pilihan Sumber Otomatis -->
                 <div id="auto-nominal-panel" class="hidden space-y-2 subtle-box border rounded-xl p-3">
                   <select id="auto-nominal-source" onchange="applyAutoNominalSource()" class="input-field border w-full rounded-lg px-3 py-2 text-xs font-semibold">
                     <option value="calc_last">Hasil Kalkulator Terakhir</option>
@@ -493,7 +491,7 @@
 
               <!-- Deskripsi -->
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Deskripsi</label>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1">Keterangan</label>
                 <input type="text" id="tx-desc" required class="input-field border w-full rounded-xl px-3.5 py-2.5 text-sm" />
               </div>
 
@@ -506,10 +504,10 @@
           <!-- Kolom Kanan: Filter & Riwayat Transaksi (Card di Mobile, Tabel di Desktop) -->
           <div class="lg:col-span-8 surface-card border rounded-2xl p-5 space-y-4 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h2 class="text-base font-bold">Riwayat Kas Masuk & Keluar</h2>
+              <h2 class="text-base font-bold">Riwayat Kas Masuk &amp; Keluar</h2>
               <button type="button" onclick="generateAndArchivePDF()" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
                 <i class="fa-solid fa-file-pdf"></i>
-                <span>Arsip PDF & Upload Drive</span>
+                <span>Unduh Tabel PDF &amp; Arsip Drive</span>
               </button>
             </div>
 
@@ -536,8 +534,8 @@
                   <tr>
                     <th class="py-3 px-4">Tanggal</th>
                     <th class="py-3 px-4">Jenis</th>
-                    <th class="py-3 px-4">Anggota</th>
-                    <th class="py-3 px-4">Deskripsi</th>
+                    <th class="py-3 px-4">Anggota / Pihak</th>
+                    <th class="py-3 px-4">Keterangan</th>
                     <th class="py-3 px-4 text-right">Nominal</th>
                     <th class="py-3 px-4 text-right">Aksi</th>
                   </tr>
@@ -642,7 +640,7 @@
       <section id="tab-section-kalkulator" class="hidden">
         <div class="max-w-lg mx-auto surface-card border rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm">
           <div class="flex items-center justify-between">
-            <h2 class="text-base font-bold">Kalkulator Iuran & Kas</h2>
+            <h2 class="text-base font-bold">Kalkulator Iuran &amp; Kas</h2>
             <span class="badge-soft px-2.5 py-1 rounded-full text-xs font-bold">
               Anggota Aktif: <span id="calc-active-count">0</span>
             </span>
@@ -709,7 +707,7 @@
           <!-- Koneksi Google Drive & Arsip PDF -->
           <div class="lg:col-span-5 surface-card border rounded-2xl p-5 sm:p-6 space-y-4 h-fit shadow-sm">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold">Database Google Drive & PDF</h2>
+              <h2 class="text-base font-bold">Database Google Drive &amp; PDF</h2>
               <span id="cloud-badge" class="badge-soft px-2.5 py-1 rounded-full text-xs font-bold">Lokal</span>
             </div>
 
@@ -739,7 +737,7 @@
             <div class="border-t pt-4 space-y-2.5" style="border-color: var(--border-color);">
               <button type="button" onclick="generateAndArchivePDF()" class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow">
                 <i class="fa-solid fa-file-pdf"></i>
-                <span>Unduh & Arsipkan PDF ke Drive</span>
+                <span>Unduh Tabel PDF &amp; Arsip Drive</span>
               </button>
 
               <div class="grid grid-cols-2 gap-2">
@@ -763,8 +761,8 @@
                 <i class="fa-solid fa-book-open"></i>
               </div>
               <div>
-                <h2 class="text-base sm:text-lg font-bold">Petunjuk Google Cloud & OAuth</h2>
-                <p class="text-xs text-muted">Konfigurasi gratis Google Drive API v3 & OAuth 2.0 Client ID</p>
+                <h2 class="text-base sm:text-lg font-bold">Petunjuk Google Cloud &amp; OAuth</h2>
+                <p class="text-xs text-muted">Konfigurasi gratis Google Drive API v3 &amp; OAuth 2.0 Client ID</p>
               </div>
             </div>
 
@@ -829,7 +827,7 @@
       <section id="tab-section-tampilan" class="hidden">
         <div class="max-w-2xl mx-auto surface-card border rounded-2xl p-5 sm:p-7 space-y-6 shadow-sm">
           <h2 class="text-base sm:text-lg font-bold border-b pb-3" style="border-color: var(--border-color);">
-            Pengaturan Nama Aplikasi, Logo, Font & Tema
+            Pengaturan Nama Aplikasi, Logo, Font &amp; Tema
           </h2>
 
           <form onsubmit="handleSaveAppearance(event)" class="space-y-5">
@@ -864,13 +862,13 @@
                 <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
                 <option value="'Roboto Mono', monospace">Roboto Mono</option>
                 <option value="'Playfair Display', serif">Playfair Display</option>
-                <option value="'DM Sans', sans-serif">DM Sans</option>
+                <option value="'Nunito', sans-serif">Nunito</option>
               </select>
             </div>
 
             <!-- Pilihan 7 Tema (5 Cerah + 2 Silver & Abu) -->
             <div class="space-y-2">
-              <label class="block text-xs font-semibold uppercase tracking-wider text-muted">Tema Warna (Cerah & Silver / Abu)</label>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-muted">Tema Warna (Cerah &amp; Silver / Abu)</label>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <button type="button" onclick="changeTheme('clean-white')" class="border rounded-xl p-3 text-left text-xs font-bold bg-[#ffffff] text-[#0f172a] border-slate-300">
                   Putih Bersih
@@ -977,10 +975,10 @@
   <!-- ========================================================= -->
   <script>
     // Kunci Penyimpanan Lokal
-    const KEY_USERS = 'mki_users_v3';
-    const KEY_SESSION = 'mki_session_v3';
-    const KEY_CLIENT_ID = 'mki_gdrive_client_id_v3';
-    const KEY_APPEARANCE = 'mki_appearance_v3';
+    const KEY_USERS = 'mki_users_v4';
+    const KEY_SESSION = 'mki_session_v4';
+    const KEY_CLIENT_ID = 'mki_gdrive_client_id_v4';
+    const KEY_APPEARANCE = 'mki_appearance_v4';
     const GDRIVE_DB_FILENAME = 'malam_kamis_iuran_db.json';
     const GDRIVE_SCOPES = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
 
@@ -1025,7 +1023,7 @@
       CHF: { locale: 'de-CH', rateFromIDR: 0.000055, decimals: 2 }
     };
 
-    // Pemformatan Uang Real-Time (Nilai internal disimpan dalam IDR)
+    // Pemformatan Uang Real-Time (Nilai internal disimpan dalam IDR dengan presisi sen/desimal)
     function formatMoney(amountInIDR) {
       const meta = CURRENCIES[currentCurrency] || CURRENCIES.IDR;
       const converted = (Number(amountInIDR) || 0) * meta.rateFromIDR;
@@ -1062,6 +1060,21 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    // Helper Resolusi Nama Anggota / Pihak sesuai Input Transaksi
+    function resolveTransactionPartyName(tx) {
+      if (tx.memberId === '__CUSTOM__' && tx.customName) {
+        return tx.customName.trim();
+      }
+      if (tx.memberId && tx.memberId !== '__CUSTOM__') {
+        const found = members.find(m => m.id === tx.memberId);
+        if (found) return found.name;
+      }
+      if (tx.customName && tx.customName.trim()) {
+        return tx.customName.trim();
+      }
+      return 'Kas Umum';
     }
 
     // Notifikasi Toast
@@ -1247,7 +1260,7 @@
     }
 
     // =========================================================
-    // 2. DATABASE GOOGLE DRIVE REST API v3 & ARSIP PDF OTOMATIS
+    // 2. DATABASE GOOGLE DRIVE REST API v3 & ARSIP PDF TABEL
     // =========================================================
     function getCacheKey(userId) {
       return `mki_data_${userId}`;
@@ -1489,7 +1502,11 @@
       }
     }
 
-    // Buat Laporan PDF & Unggah Otomatis ke Google Drive
+    // =========================================================
+    // PENGUNDUHAN & ARSIP OTOMATIS PDF DENGAN TABEL PROFESIONAL
+    // (jsPDF + jspdf-autotable: Ringkasan Saldo Akhir, Tabel Utama,
+    //  Rincian Kas Masuk, Rincian Kas Keluar, & Kalkulasi Akurat)
+    // =========================================================
     async function generateAndArchivePDF() {
       if (!window.jspdf || !window.jspdf.jsPDF) {
         showToast('Library PDF belum siap.', 'error');
@@ -1497,69 +1514,344 @@
       }
 
       const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 14;
+      const contentWidth = pageWidth - margin * 2;
       const todayStr = new Date().toISOString().split('T')[0];
-      const pdfFileName = `Arsip_${appearance.appName.replace(/\s+/g, '_')}_${todayStr}.pdf`;
+      const pdfFileName = `Laporan_${appearance.appName.replace(/\s+/g, '_')}_${todayStr}.pdf`;
 
-      let totalIn = 0;
-      let totalOut = 0;
-      transactions.forEach(t => {
-        if (t.type === 'IN') totalIn += Number(t.amount) || 0;
-        else totalOut += Number(t.amount) || 0;
+      // Hitung seluruh data secara akurat dalam basis IDR
+      const sortedTx = [...transactions].sort((a, b) =>
+        (a.date || '').localeCompare(b.date || '') || (a.createdAt || 0) - (b.createdAt || 0)
+      );
+
+      const cashInItems = [];
+      const cashOutItems = [];
+      let totalInIDR = 0;
+      let totalOutIDR = 0;
+
+      sortedTx.forEach(tx => {
+        const amtIDR = Number(tx.amount) || 0;
+        const partyName = resolveTransactionPartyName(tx);
+        const record = {
+          date: tx.date || '-',
+          partyName,
+          typeLabel: tx.type === 'IN' ? 'Kas Masuk' : 'Kas Keluar',
+          typeCode: tx.type,
+          desc: tx.desc || '-',
+          amountIDR: amtIDR
+        };
+
+        if (tx.type === 'IN') {
+          totalInIDR += amtIDR;
+          cashInItems.push(record);
+        } else {
+          totalOutIDR += amtIDR;
+          cashOutItems.push(record);
+        }
       });
-      const balance = totalIn - totalOut;
 
+      const finalBalanceIDR = totalInIDR - totalOutIDR;
+
+      // 1. HEADER LAPORAN PROFESIONAL
+      doc.setFillColor(15, 23, 42);
+      doc.rect(0, 0, pageWidth, 28, 'F');
+
+      doc.setTextColor(255, 255, 255);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(16);
-      doc.text(`LAPORAN KEUANGAN - ${appearance.appName.toUpperCase()}`, 14, 18);
+      doc.setFontSize(15);
+      doc.text(appearance.appName.toUpperCase(), margin, 12);
 
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10);
-      doc.text(`Tanggal Cetak: ${new Date().toLocaleString('id-ID')} | Mata Uang: ${currentCurrency}`, 14, 25);
+      doc.setFontSize(9);
+      doc.text(`LAPORAN KEUANGAN KAS MASUK & KAS KELUAR`, margin, 18);
+      doc.text(`Tanggal Cetak: ${new Date().toLocaleString('id-ID')}  |  Mata Uang: ${currentCurrency}`, margin, 23.5);
 
+      // 2. KOTAK RINGKASAN MENONJOL (SALDO AKHIR KAS, TOTAL KAS MASUK, TOTAL KAS KELUAR)
+      const boxTop = 33;
+      const gap = 4;
+      const boxWidth = (contentWidth - gap * 2) / 3;
+      const boxHeight = 20;
+
+      // Kotak 1: Total Kas Masuk
+      doc.setFillColor(236, 253, 245);
+      doc.setDrawColor(167, 243, 208);
+      doc.roundedRect(margin, boxTop, boxWidth, boxHeight, 2, 2, 'FD');
+      doc.setTextColor(6, 95, 70);
       doc.setFont('helvetica', 'bold');
-      doc.text(`Total Kas Masuk: ${formatMoney(totalIn)}`, 14, 34);
-      doc.text(`Total Kas Keluar: ${formatMoney(totalOut)}`, 14, 40);
-      doc.text(`Saldo Akhir Kas: ${formatMoney(balance)}`, 14, 46);
+      doc.setFontSize(8);
+      doc.text(`TOTAL KAS MASUK (${cashInItems.length})`, margin + 3, boxTop + 6.5);
+      doc.setFontSize(10.5);
+      doc.text(formatMoney(totalInIDR), margin + 3, boxTop + 14.5);
 
-      let y = 56;
-      doc.setFontSize(11);
-      doc.text(`Daftar Anggota (${members.length}):`, 14, y);
-      y += 6;
+      // Kotak 2: Total Kas Keluar
+      const box2X = margin + boxWidth + gap;
+      doc.setFillColor(255, 241, 242);
+      doc.setDrawColor(254, 205, 211);
+      doc.roundedRect(box2X, boxTop, boxWidth, boxHeight, 2, 2, 'FD');
+      doc.setTextColor(159, 18, 57);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.text(`TOTAL KAS KELUAR (${cashOutItems.length})`, box2X + 3, boxTop + 6.5);
+      doc.setFontSize(10.5);
+      doc.text(formatMoney(totalOutIDR), box2X + 3, boxTop + 14.5);
 
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      if (members.length === 0) {
-        doc.text('- Tidak ada data anggota', 16, y);
-        y += 6;
-      } else {
-        members.forEach((m, idx) => {
-          if (y > 275) { doc.addPage(); y = 18; }
-          doc.text(`${idx + 1}. ${m.name} | ${m.role || 'Anggota'} | ${m.active || 'Aktif'} | ${m.phone || '-'}`, 16, y);
-          y += 5.5;
-        });
+      // Kotak 3: Saldo Akhir Kas
+      const box3X = margin + (boxWidth + gap) * 2;
+      doc.setFillColor(241, 245, 249);
+      doc.setDrawColor(148, 163, 184);
+      doc.roundedRect(box3X, boxTop, boxWidth, boxHeight, 2, 2, 'FD');
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.text('SALDO AKHIR KAS', box3X + 3, boxTop + 6.5);
+      doc.setFontSize(10.5);
+      doc.text(formatMoney(finalBalanceIDR), box3X + 3, boxTop + 14.5);
+
+      // 3. TABEL UTAMA TRANSAKSI (No, Tanggal, Nama Anggota / Pihak, Jenis Kas, Keterangan, Nominal)
+      let currentY = boxTop + boxHeight + 8;
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10.5);
+      doc.text('TABEL MUTASI KAS MASUK & KAS KELUAR', margin, currentY);
+
+      const mainTableRows = sortedTx.length > 0
+        ? sortedTx.map((tx, idx) => {
+            const isIn = tx.type === 'IN';
+            const prefix = isIn ? '+' : '-';
+            return [
+              String(idx + 1),
+              tx.date || '-',
+              resolveTransactionPartyName(tx),
+              isIn ? 'Kas Masuk' : 'Kas Keluar',
+              tx.desc || '-',
+              `${prefix}${formatMoney(tx.amount)}`
+            ];
+          })
+        : [['-', '-', 'Belum ada data transaksi', '-', '-', formatMoney(0)]];
+
+      doc.autoTable({
+        startY: currentY + 3,
+        margin: { left: margin, right: margin },
+        head: [['No', 'Tanggal', 'Nama Anggota / Pihak', 'Jenis Kas', 'Keterangan', 'Nominal']],
+        body: mainTableRows,
+        theme: 'grid',
+        styles: {
+          font: 'helvetica',
+          fontSize: 8.5,
+          cellPadding: 2.6,
+          textColor: [30, 41, 59],
+          lineColor: [203, 213, 225],
+          lineWidth: 0.2
+        },
+        headStyles: {
+          fillColor: [15, 23, 42],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+          halign: 'left'
+        },
+        columnStyles: {
+          0: { halign: 'center', cellWidth: 10 },
+          1: { cellWidth: 23 },
+          2: { cellWidth: 38, fontStyle: 'bold' },
+          3: { cellWidth: 24, halign: 'center' },
+          4: { cellWidth: 'auto' },
+          5: { halign: 'right', cellWidth: 34, fontStyle: 'bold' }
+        },
+        didParseCell: function (data) {
+          if (data.section === 'body' && sortedTx.length > 0) {
+            const rowTx = sortedTx[data.row.index];
+            if (rowTx && (data.column.index === 3 || data.column.index === 5)) {
+              if (rowTx.type === 'IN') {
+                data.cell.styles.textColor = [5, 150, 105];
+              } else {
+                data.cell.styles.textColor = [225, 29, 72];
+              }
+            }
+          }
+        }
+      });
+
+      // 4. DI BAWAH TABEL UTAMA: RINCIAN KAS MASUK, RINCIAN KAS KELUAR & KALKULASI SALDO AKHIR AKURAT
+      currentY = doc.lastAutoTable.finalY + 9;
+      if (currentY > pageHeight - 55) {
+        doc.addPage();
+        currentY = 18;
       }
 
-      y += 6;
-      if (y > 265) { doc.addPage(); y = 18; }
+      // 4A. Rincian Lengkap Kas Masuk
+      doc.setTextColor(6, 95, 70);
       doc.setFont('helvetica', 'bold');
-      doc.setFontSize(11);
-      doc.text(`Riwayat Transaksi Kas (${transactions.length}):`, 14, y);
-      y += 6;
+      doc.setFontSize(10);
+      doc.text('A. RINCIAN SEMUA KAS MASUK', margin, currentY);
 
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(9.5);
-      if (transactions.length === 0) {
-        doc.text('- Tidak ada data transaksi', 16, y);
-      } else {
-        transactions.forEach((t, idx) => {
-          if (y > 275) { doc.addPage(); y = 18; }
-          const memberObj = members.find(m => m.id === t.memberId);
-          const memberName = memberObj ? memberObj.name : 'Kas Umum';
-          const prefix = t.type === 'IN' ? '[MASUK]' : '[KELUAR]';
-          doc.text(`${idx + 1}. ${t.date} ${prefix} ${memberName} - ${t.desc} : ${formatMoney(t.amount)}`, 16, y);
-          y += 5.5;
-        });
+      const inDetailRows = cashInItems.length > 0
+        ? cashInItems.map((item, idx) => [
+            String(idx + 1),
+            item.date,
+            item.partyName,
+            item.desc,
+            formatMoney(item.amountIDR)
+          ])
+        : [['-', '-', 'Tidak ada transaksi kas masuk', '-', formatMoney(0)]];
+
+      doc.autoTable({
+        startY: currentY + 2.5,
+        margin: { left: margin, right: margin },
+        head: [['No', 'Tanggal', 'Nama Anggota / Pihak', 'Keterangan Kas Masuk', 'Jumlah Masuk']],
+        body: inDetailRows,
+        foot: [['', '', '', 'TOTAL KAS MASUK', formatMoney(totalInIDR)]],
+        theme: 'grid',
+        styles: {
+          font: 'helvetica',
+          fontSize: 8.2,
+          cellPadding: 2.3,
+          textColor: [30, 41, 59],
+          lineColor: [167, 243, 208],
+          lineWidth: 0.2
+        },
+        headStyles: {
+          fillColor: [5, 150, 105],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold'
+        },
+        footStyles: {
+          fillColor: [236, 253, 245],
+          textColor: [6, 95, 70],
+          fontStyle: 'bold'
+        },
+        columnStyles: {
+          0: { halign: 'center', cellWidth: 10 },
+          1: { cellWidth: 23 },
+          2: { cellWidth: 42, fontStyle: 'bold' },
+          3: { cellWidth: 'auto' },
+          4: { halign: 'right', cellWidth: 36, fontStyle: 'bold' }
+        }
+      });
+
+      // 4B. Rincian Lengkap Kas Keluar / Pengeluaran
+      currentY = doc.lastAutoTable.finalY + 8;
+      if (currentY > pageHeight - 55) {
+        doc.addPage();
+        currentY = 18;
+      }
+
+      doc.setTextColor(159, 18, 57);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text('B. RINCIAN SEMUA KAS KELUAR / PENGELUARAN', margin, currentY);
+
+      const outDetailRows = cashOutItems.length > 0
+        ? cashOutItems.map((item, idx) => [
+            String(idx + 1),
+            item.date,
+            item.partyName,
+            item.desc,
+            formatMoney(item.amountIDR)
+          ])
+        : [['-', '-', 'Tidak ada transaksi kas keluar', '-', formatMoney(0)]];
+
+      doc.autoTable({
+        startY: currentY + 2.5,
+        margin: { left: margin, right: margin },
+        head: [['No', 'Tanggal', 'Nama Anggota / Pihak', 'Keterangan Pengeluaran', 'Jumlah Keluar']],
+        body: outDetailRows,
+        foot: [['', '', '', 'TOTAL KAS KELUAR / PENGELUARAN', formatMoney(totalOutIDR)]],
+        theme: 'grid',
+        styles: {
+          font: 'helvetica',
+          fontSize: 8.2,
+          cellPadding: 2.3,
+          textColor: [30, 41, 59],
+          lineColor: [254, 205, 211],
+          lineWidth: 0.2
+        },
+        headStyles: {
+          fillColor: [225, 29, 72],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold'
+        },
+        footStyles: {
+          fillColor: [255, 241, 242],
+          textColor: [159, 18, 57],
+          fontStyle: 'bold'
+        },
+        columnStyles: {
+          0: { halign: 'center', cellWidth: 10 },
+          1: { cellWidth: 23 },
+          2: { cellWidth: 42, fontStyle: 'bold' },
+          3: { cellWidth: 'auto' },
+          4: { halign: 'right', cellWidth: 36, fontStyle: 'bold' }
+        }
+      });
+
+      // 4C. REKAPITULASI KALKULASI SALDO AKHIR AKURAT
+      currentY = doc.lastAutoTable.finalY + 8;
+      if (currentY > pageHeight - 42) {
+        doc.addPage();
+        currentY = 18;
+      }
+
+      doc.setTextColor(15, 23, 42);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text('C. REKAPITULASI PERHITUNGAN SALDO AKHIR', margin, currentY);
+
+      doc.autoTable({
+        startY: currentY + 2.5,
+        margin: { left: margin, right: margin },
+        head: [['Komponen Perhitungan', 'Jumlah Transaksi', 'Total Nominal']],
+        body: [
+          ['Total Seluruh Kas Masuk (+)', `${cashInItems.length} transaksi`, formatMoney(totalInIDR)],
+          ['Total Seluruh Kas Keluar / Pengeluaran (-)', `${cashOutItems.length} transaksi`, formatMoney(totalOutIDR)]
+        ],
+        foot: [[
+          'SALDO AKHIR KAS (Total Kas Masuk - Total Kas Keluar)',
+          `${sortedTx.length} transaksi`,
+          formatMoney(finalBalanceIDR)
+        ]],
+        theme: 'grid',
+        styles: {
+          font: 'helvetica',
+          fontSize: 8.8,
+          cellPadding: 2.8,
+          textColor: [15, 23, 42],
+          lineColor: [148, 163, 184],
+          lineWidth: 0.25
+        },
+        headStyles: {
+          fillColor: [51, 65, 85],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold'
+        },
+        footStyles: {
+          fillColor: [15, 23, 42],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+          fontSize: 9.5
+        },
+        columnStyles: {
+          0: { cellWidth: 'auto', fontStyle: 'bold' },
+          1: { halign: 'center', cellWidth: 36 },
+          2: { halign: 'right', cellWidth: 44, fontStyle: 'bold' }
+        }
+      });
+
+      // Nomor Halaman di Footer Setiap Halaman PDF
+      const totalPages = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= totalPages; i++) {
+        doc.setPage(i);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(100, 116, 139);
+        doc.text(
+          `${appearance.appName} — Halaman ${i} dari ${totalPages}`,
+          pageWidth / 2,
+          pageHeight - 8,
+          { align: 'center' }
+        );
       }
 
       // Unduh PDF secara lokal
@@ -1592,7 +1884,7 @@
           showToast('PDF diunduh lokal (gagal unggah Drive).', 'error');
         }
       } else {
-        showToast('PDF berhasil diunduh.', 'success');
+        showToast('Tabel PDF berhasil diunduh.', 'success');
       }
     }
 
@@ -1660,6 +1952,7 @@
           type: t.type === 'OUT' ? 'OUT' : 'IN',
           date: t.date || new Date().toISOString().split('T')[0],
           memberId: t.memberId || '',
+          customName: t.customName || '',
           amount: Number(t.amount) || 0,
           desc: t.desc || '',
           createdAt: t.createdAt || Date.now()
@@ -1828,6 +2121,19 @@
       }
     }
 
+    function handleTxMemberSelect(val) {
+      const customInput = document.getElementById('tx-member-custom');
+      if (val === '__CUSTOM__') {
+        customInput.classList.remove('hidden');
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        customInput.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      }
+    }
+
     function setNominalMode(mode) {
       nominalInputMode = mode;
       const btnManual = document.getElementById('mode-nominal-manual');
@@ -1882,6 +2188,7 @@
       setTransactionType('IN');
       document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
       document.getElementById('tx-member').value = '';
+      handleTxMemberSelect('');
       document.getElementById('tx-amount').value = '';
       document.getElementById('tx-desc').value = '';
       setNominalMode('manual');
@@ -1896,10 +2203,16 @@
         return;
       }
 
+      const memberSelectVal = document.getElementById('tx-member').value;
+      const customNameVal = memberSelectVal === '__CUSTOM__'
+        ? document.getElementById('tx-member-custom').value.trim()
+        : '';
+
       const payload = {
         type: document.getElementById('tx-type').value,
         date: document.getElementById('tx-date').value,
-        memberId: document.getElementById('tx-member').value,
+        memberId: memberSelectVal,
+        customName: customNameVal,
         amount: toBaseIDR(inputAmt),
         desc: document.getElementById('tx-desc').value.trim(),
         updatedAt: Date.now()
@@ -1931,7 +2244,16 @@
       setTransactionType(tx.type);
       setNominalMode('manual');
       document.getElementById('tx-date').value = tx.date;
-      document.getElementById('tx-member').value = tx.memberId || '';
+
+      if (tx.memberId === '__CUSTOM__' || (!tx.memberId && tx.customName)) {
+        document.getElementById('tx-member').value = '__CUSTOM__';
+        handleTxMemberSelect('__CUSTOM__');
+        document.getElementById('tx-member-custom').value = tx.customName || '';
+      } else {
+        document.getElementById('tx-member').value = tx.memberId || '';
+        handleTxMemberSelect(tx.memberId || '');
+      }
+
       document.getElementById('tx-amount').value = fromBaseIDR(tx.amount);
       document.getElementById('tx-desc').value = tx.desc || '';
       document.getElementById('tx-form-card').scrollIntoView({ behavior: 'smooth' });
@@ -1954,9 +2276,8 @@
       const filtered = transactions.filter(tx => {
         const matchType = typeFilter === 'ALL' || tx.type === typeFilter;
         const matchMember = memberFilter === 'ALL' || tx.memberId === memberFilter;
-        const mObj = members.find(m => m.id === tx.memberId);
-        const mName = mObj ? mObj.name.toLowerCase() : 'kas umum';
-        const matchSearch = !search || (tx.desc || '').toLowerCase().includes(search) || mName.includes(search);
+        const partyName = resolveTransactionPartyName(tx).toLowerCase();
+        const matchSearch = !search || (tx.desc || '').toLowerCase().includes(search) || partyName.includes(search);
         return matchType && matchMember && matchSearch;
       });
 
@@ -1974,8 +2295,7 @@
       emptyState.classList.add('hidden');
 
       filtered.forEach(tx => {
-        const mObj = members.find(m => m.id === tx.memberId);
-        const memberName = mObj ? escapeHTML(mObj.name) : 'Kas Umum';
+        const memberName = escapeHTML(resolveTransactionPartyName(tx));
         const isIn = tx.type === 'IN';
         const sign = isIn ? '+' : '-';
         const colorClass = isIn ? 'text-emerald-600' : 'text-rose-600';
@@ -2008,7 +2328,7 @@
         tr.innerHTML = `
           <td class="py-3 px-4 text-xs whitespace-nowrap">${escapeHTML(tx.date)}</td>
           <td class="py-3 px-4 whitespace-nowrap">
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${isIn ? 'Masuk' : 'Keluar'}</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${isIn ? 'Kas Masuk' : 'Kas Keluar'}</span>
           </td>
           <td class="py-3 px-4 font-semibold">${memberName}</td>
           <td class="py-3 px-4">${escapeHTML(tx.desc)}</td>
@@ -2237,7 +2557,7 @@
       const prevTxVal = txMemberSelect.value;
       const prevFilterVal = filterMemberSelect.value;
 
-      txMemberSelect.innerHTML = '<option value="">Kas Umum</option>';
+      txMemberSelect.innerHTML = '<option value="">Kas Umum</option><option value="__CUSTOM__">Input Nama Manual...</option>';
       filterMemberSelect.innerHTML = '<option value="ALL">Semua Anggota</option>';
 
       members.forEach(m => {
@@ -2253,6 +2573,7 @@
       });
 
       txMemberSelect.value = prevTxVal || '';
+      handleTxMemberSelect(txMemberSelect.value);
       filterMemberSelect.value = prevFilterVal || 'ALL';
 
       const activeCount = members.filter(m => m.active === 'Aktif').length;
