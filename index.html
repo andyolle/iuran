@@ -80,6 +80,20 @@
         .theme-border {
             border-color: var(--border-color);
         }
+        .cal-day-cell {
+            min-height: 76px;
+            transition: all 0.15s ease;
+        }
+        @media (min-width: 640px) {
+            .cal-day-cell {
+                min-height: 92px;
+            }
+        }
+        .cal-day-selected {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col pb-20 md:pb-0">
@@ -97,7 +111,7 @@
                     <span id="oauth-conn-text">OAuth Google Drive Tertanam Permanen</span>
                 </div>
                 <p class="text-xs theme-text-muted leading-relaxed pt-1">
-                    Masuk menggunakan akun Google Anda untuk menyinkronkan database kas dan arsip laporan PDF secara otomatis ke Google Drive.
+                    Masuk menggunakan akun Google Anda untuk menyinkronkan database kas, jadwal penyetoran, tabungan anggota, dan arsip laporan PDF ke Google Drive.
                 </p>
             </div>
 
@@ -144,6 +158,49 @@
             <div class="pt-2 text-right">
                 <button type="button" onclick="toggleAuthGuideModal()" class="theme-btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold">Tutup</button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL TOP-UP TABUNGAN ANGGOTA -->
+    <div id="topup-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="theme-card border w-full max-w-md rounded-3xl shadow-2xl p-6 space-y-5 my-auto">
+            <div class="flex items-center justify-between border-b theme-border pb-3">
+                <h3 class="text-base font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-piggy-bank text-emerald-600"></i> Top-Up / Setor Tabungan Anggota
+                </h3>
+                <button type="button" onclick="closeTopupModal()" class="w-8 h-8 rounded-lg theme-sub border flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleSaveTopup(event)" class="space-y-4">
+                <input type="hidden" id="topup-log-id">
+                <div>
+                    <label class="block text-xs font-semibold theme-text-muted mb-1">Pilih Anggota</label>
+                    <select id="topup-member-id" required class="theme-input w-full border rounded-xl px-3.5 py-2.5 text-sm font-semibold"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold theme-text-muted mb-1">Tanggal Top-Up</label>
+                        <input type="date" id="topup-date" required class="theme-input w-full border rounded-xl px-3 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold theme-text-muted mb-1">Nominal (<span id="topup-currency-label">IDR</span>)</label>
+                        <input type="number" step="any" min="0.01" id="topup-amount" required class="theme-input w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold" placeholder="0">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold theme-text-muted mb-1">Catatan Tabungan</label>
+                    <input type="text" id="topup-note" class="theme-input w-full border rounded-xl px-3.5 py-2.5 text-sm" placeholder="Contoh: Setoran tabungan awal / top-up bulanan">
+                </div>
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" class="theme-btn-primary flex-1 py-3 rounded-xl font-semibold text-sm shadow-sm">
+                        Simpan ke Tabungan
+                    </button>
+                    <button type="button" onclick="closeTopupModal()" class="px-4 py-3 theme-sub border rounded-xl text-sm font-semibold">
+                        Batal
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -204,20 +261,23 @@
 
         <!-- DESKTOP NAVIGATION TABS -->
         <nav class="hidden md:block theme-card border-b">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-2">
-                <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 transition">
-                    <i class="fa-solid fa-wallet mr-2"></i> Kas & Transaksi
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 overflow-x-auto">
+                <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 transition whitespace-nowrap">
+                    <i class="fa-solid fa-wallet mr-2"></i> Kas & Riwayat
                 </button>
-                <button type="button" onclick="switchTab('members')" id="nav-members" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent theme-text-muted transition">
-                    <i class="fa-solid fa-users mr-2"></i> Anggota
+                <button type="button" onclick="switchTab('calendar')" id="nav-calendar" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent theme-text-muted transition whitespace-nowrap">
+                    <i class="fa-solid fa-calendar-days mr-2"></i> Kalender Penyetoran
                 </button>
-                <button type="button" onclick="switchTab('calculator')" id="nav-calculator" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent theme-text-muted transition">
+                <button type="button" onclick="switchTab('members')" id="nav-members" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent theme-text-muted transition whitespace-nowrap">
+                    <i class="fa-solid fa-users mr-2"></i> Anggota & Tabungan
+                </button>
+                <button type="button" onclick="switchTab('calculator')" id="nav-calculator" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent theme-text-muted transition whitespace-nowrap">
                     <i class="fa-solid fa-calculator mr-2"></i> Kalkulator
                 </button>
-                <button type="button" onclick="switchTab('settings')" id="nav-settings" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent theme-text-muted transition">
+                <button type="button" onclick="switchTab('settings')" id="nav-settings" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent theme-text-muted transition whitespace-nowrap">
                     <i class="fa-solid fa-palette mr-2"></i> Tampilan & Logo
                 </button>
-                <button type="button" onclick="switchTab('cloud')" id="nav-cloud" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent theme-text-muted transition">
+                <button type="button" onclick="switchTab('cloud')" id="nav-cloud" class="nav-tab-btn py-3.5 px-4 text-sm font-semibold border-b-2 border-transparent theme-text-muted transition whitespace-nowrap">
                     <i class="fa-brands fa-google-drive mr-2"></i> Cloud & Arsip PDF
                 </button>
             </div>
@@ -226,10 +286,24 @@
         <!-- MAIN CONTENT -->
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
 
-            <!-- TAB 1: DASHBOARD & KAS -->
+            <!-- BANNER NOTIFIKASI PEMOTONGAN OTOMATIS -->
+            <div id="auto-deduct-banner" class="hidden theme-card border-l-4 border-emerald-500 border rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 text-xs sm:text-sm">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-bolt"></i>
+                    </span>
+                    <div>
+                        <div class="font-bold">Pemotongan Tabungan Otomatis Dijalankan</div>
+                        <div id="auto-deduct-banner-text" class="theme-text-muted text-xs"></div>
+                    </div>
+                </div>
+                <button type="button" onclick="document.getElementById('auto-deduct-banner').classList.add('hidden')" class="px-2.5 py-1.5 theme-sub border rounded-lg text-xs font-semibold">Tutup</button>
+            </div>
+
+            <!-- TAB 1: DASHBOARD, PENGINPUTAN & RIWAYAT (CRUD LENGKAP) -->
             <section id="section-dashboard" class="space-y-6">
                 <!-- Kartu Ringkasan Saldo -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="theme-card border rounded-2xl p-5 shadow-sm">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold uppercase tracking-wider theme-text-muted">Total Kas Masuk</span>
@@ -259,21 +333,44 @@
                         </div>
                         <div class="text-xl sm:text-2xl font-bold mt-3" id="stat-balance">Rp 0</div>
                     </div>
+
+                    <div class="theme-card border rounded-2xl p-5 shadow-sm cursor-pointer hover:opacity-95 transition" onclick="switchTab('members')">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider theme-text-muted">Total Tabungan Anggota</span>
+                            <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 flex items-center justify-center">
+                                <i class="fa-solid fa-piggy-bank"></i>
+                            </span>
+                        </div>
+                        <div class="text-xl sm:text-2xl font-bold mt-3 text-amber-600" id="stat-total-savings">Rp 0</div>
+                    </div>
                 </div>
 
                 <!-- Grid Form Input & Riwayat Transaksi -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <!-- Form Catat Kas Masuk / Keluar -->
+                    <!-- Form Catat / Edit Kas & Penyetoran (CRUD Create/Update) -->
                     <div class="lg:col-span-4 theme-card border rounded-2xl p-5 sm:p-6 space-y-4 h-fit shadow-sm">
                         <div class="flex items-center justify-between border-b theme-border pb-3">
                             <h3 class="font-bold text-base flex items-center gap-2">
                                 <i class="fa-solid fa-pen-to-square" style="color: var(--accent);"></i>
-                                <span id="trans-form-title">Catat Kas Masuk / Keluar</span>
+                                <span id="trans-form-title">Input Kas / Penyetoran</span>
                             </h3>
+                            <span id="trans-edit-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-700 border border-amber-400">Mode Edit</span>
                         </div>
 
                         <form onsubmit="handleSaveTransaction(event)" class="space-y-3.5">
                             <input type="hidden" id="trans-id">
+
+                            <!-- Metode / Sumber Dana Penyetoran -->
+                            <div>
+                                <label class="block text-xs font-semibold theme-text-muted mb-1">Metode / Sumber Dana</label>
+                                <select id="trans-source" onchange="handleTransSourceChange(this.value)" class="theme-input w-full border rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold">
+                                    <option value="SAVINGS_DEDUCT">Potong Tabungan Anggota (Setoran)</option>
+                                    <option value="DIRECT">Kas Langsung (Tunai / Transfer)</option>
+                                </select>
+                                <p id="trans-source-hint" class="text-[11px] theme-text-muted mt-1 leading-snug">
+                                    Tabungan anggota otomatis terpotong saat sudah masuk tanggal penyetoran.
+                                </p>
+                            </div>
 
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
@@ -284,16 +381,26 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-semibold theme-text-muted mb-1">Tanggal</label>
-                                    <input type="date" id="trans-date" required class="theme-input w-full border rounded-xl px-3 py-2.5 text-sm">
+                                    <label class="block text-xs font-semibold theme-text-muted mb-1">Tanggal Setor</label>
+                                    <input type="date" id="trans-date" required onchange="updateSavingsPreviewInfo()" class="theme-input w-full border rounded-xl px-3 py-2.5 text-sm">
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold theme-text-muted mb-1">Nama Anggota / Pihak</label>
-                                <select id="trans-member-select" onchange="toggleCustomMemberInput(this.value)" class="theme-input w-full border rounded-xl px-3 py-2.5 text-sm">
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="block text-xs font-semibold theme-text-muted">Nama Anggota / Pihak</label>
+                                    <button type="button" onclick="openTopupModal()" class="text-[11px] font-semibold hover:underline" style="color: var(--accent);">
+                                        + Top-Up Tabungan
+                                    </button>
+                                </div>
+                                <select id="trans-member-select" onchange="toggleCustomMemberInput(this.value); updateSavingsPreviewInfo();" class="theme-input w-full border rounded-xl px-3 py-2.5 text-sm">
                                 </select>
                                 <input type="text" id="trans-member-custom" class="theme-input w-full border rounded-xl px-3 py-2.5 text-sm mt-2 hidden" placeholder="Ketik nama pihak / keterangan...">
+                                <!-- Info Saldo Tabungan Anggota Terpilih -->
+                                <div id="selected-member-savings-box" class="mt-2 p-2.5 rounded-xl theme-sub border flex items-center justify-between text-xs">
+                                    <span class="theme-text-muted">Saldo Tabungan:</span>
+                                    <span id="selected-member-savings-val" class="font-bold text-emerald-600">Rp 0</span>
+                                </div>
                             </div>
 
                             <!-- Pengaturan Mode Nominal: Manual atau Otomatis -->
@@ -309,26 +416,26 @@
                                 <!-- Panel Preset Otomatis -->
                                 <div id="auto-amount-panel" class="hidden space-y-2 p-3 rounded-xl theme-sub border">
                                     <select id="auto-preset-source" onchange="applyAutoAmount()" class="theme-card w-full border rounded-lg px-2.5 py-2 text-xs font-semibold">
+                                        <option value="routine">Tarif Iuran Rutin Malam Kamis</option>
                                         <option value="calc">Hasil Terakhir Kalkulator</option>
                                         <option value="split">Hasil Bagi Rata Kalkulator</option>
-                                        <option value="routine">Tarif Iuran Rutin Malam Kamis</option>
                                     </select>
-                                    <div id="routine-rate-box" class="hidden flex items-center gap-2">
+                                    <div id="routine-rate-box" class="flex items-center gap-2">
                                         <input type="number" step="any" min="0" id="routine-rate-input" oninput="saveRoutineRate(this.value)" class="theme-card w-full border rounded-lg px-2.5 py-1.5 text-xs" placeholder="Nominal tarif rutin">
                                     </div>
                                 </div>
 
-                                <input type="number" step="any" min="0.01" id="trans-amount" required class="theme-input w-full border rounded-xl px-3.5 py-2.5 text-base font-bold" placeholder="0">
+                                <input type="number" step="any" min="0.01" id="trans-amount" required oninput="updateSavingsPreviewInfo()" class="theme-input w-full border rounded-xl px-3.5 py-2.5 text-base font-bold" placeholder="0">
                             </div>
 
                             <div>
                                 <label class="block text-xs font-semibold theme-text-muted mb-1">Keterangan Transaksi</label>
-                                <input type="text" id="trans-desc" required class="theme-input w-full border rounded-xl px-3.5 py-2.5 text-sm" placeholder="Contoh: Iuran Malam Kamis">
+                                <input type="text" id="trans-desc" required class="theme-input w-full border rounded-xl px-3.5 py-2.5 text-sm" placeholder="Contoh: Setoran Iuran Malam Kamis">
                             </div>
 
                             <div class="flex gap-2 pt-1">
-                                <button type="submit" class="theme-btn-primary flex-1 py-3 rounded-xl font-semibold text-sm transition shadow-sm">
-                                    Simpan Transaksi
+                                <button type="submit" id="trans-submit-btn" class="theme-btn-primary flex-1 py-3 rounded-xl font-semibold text-sm transition shadow-sm">
+                                    Simpan Penyetoran
                                 </button>
                                 <button type="button" onclick="resetTransForm()" class="px-4 py-3 theme-sub border rounded-xl text-sm font-semibold">
                                     Reset
@@ -337,22 +444,38 @@
                         </form>
                     </div>
 
-                    <!-- Daftar Riwayat Transaksi -->
+                    <!-- Daftar Riwayat Transaksi & Penyetoran (CRUD Read/Update/Delete) -->
                     <div class="lg:col-span-8 theme-card border rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b theme-border pb-3">
                             <h3 class="font-bold text-base flex items-center gap-2">
-                                <i class="fa-solid fa-clock-rotate-left" style="color: var(--accent);"></i> Riwayat Kas Masuk & Keluar
+                                <i class="fa-solid fa-clock-rotate-left" style="color: var(--accent);"></i> Riwayat Kas & Penyetoran (<span id="trans-count-badge">0</span>)
                             </h3>
                             <div class="flex flex-wrap items-center gap-2">
-                                <select id="filter-trans-type" onchange="renderTransactions()" class="theme-input border rounded-xl px-3 py-2 text-xs font-semibold">
-                                    <option value="ALL">Semua Jenis</option>
-                                    <option value="IN">Kas Masuk</option>
-                                    <option value="OUT">Kas Keluar</option>
-                                </select>
+                                <button type="button" onclick="switchTab('calendar')" class="px-3 py-2 theme-sub hover:opacity-90 border text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-calendar-days" style="color: var(--accent);"></i> Kalender Setor
+                                </button>
                                 <button type="button" onclick="generateAndArchivePDF()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-sm">
                                     <i class="fa-solid fa-file-pdf"></i> Unduh & Arsip PDF
                                 </button>
                             </div>
+                        </div>
+
+                        <!-- Filter & Pencarian Riwayat -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-xs theme-text-muted"></i>
+                                <input type="text" id="filter-trans-search" oninput="renderTransactions()" class="theme-input w-full border rounded-xl pl-8 pr-3 py-2 text-xs" placeholder="Cari nama atau keterangan...">
+                            </div>
+                            <select id="filter-trans-type" onchange="renderTransactions()" class="theme-input border rounded-xl px-3 py-2 text-xs font-semibold">
+                                <option value="ALL">Semua Jenis & Status</option>
+                                <option value="IN">Kas Masuk (Lunas)</option>
+                                <option value="OUT">Kas Keluar</option>
+                                <option value="SAVINGS">Potong Tabungan Anggota</option>
+                                <option value="SCHEDULED">Terjadwal (Menunggu Tanggal)</option>
+                            </select>
+                            <select id="filter-trans-member" onchange="renderTransactions()" class="theme-input border rounded-xl px-3 py-2 text-xs font-semibold">
+                                <option value="ALL">Semua Anggota</option>
+                            </select>
                         </div>
 
                         <!-- Tampilan Kartu untuk Layar HP (< md) -->
@@ -364,11 +487,11 @@
                                 <thead class="theme-sub border-b theme-border text-xs uppercase theme-text-muted">
                                     <tr>
                                         <th class="py-3 px-3">Tanggal</th>
-                                        <th class="py-3 px-3">Jenis</th>
+                                        <th class="py-3 px-3">Jenis & Status</th>
                                         <th class="py-3 px-3">Nama Anggota</th>
                                         <th class="py-3 px-3">Keterangan</th>
                                         <th class="py-3 px-3 text-right">Nominal</th>
-                                        <th class="py-3 px-3 text-center">Aksi</th>
+                                        <th class="py-3 px-3 text-center">Aksi CRUD</th>
                                     </tr>
                                 </thead>
                                 <tbody id="transactions-table-body" class="divide-y theme-border"></tbody>
@@ -378,13 +501,153 @@
                 </div>
             </section>
 
-            <!-- TAB 2: MANAJEMEN ANGGOTA (CRUD) -->
+            <!-- TAB 2: KALENDER PENYETORAN & PERANCANGAN JADWAL -->
+            <section id="section-calendar" class="space-y-6 hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Kolom Kiri: Perancangan Jadwal Penyetoran (CRUD) -->
+                    <div class="lg:col-span-4 theme-card border rounded-2xl p-5 sm:p-6 space-y-4 h-fit shadow-sm">
+                        <div class="flex items-center justify-between border-b theme-border pb-3">
+                            <h3 class="font-bold text-base flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-plus" style="color: var(--accent);"></i>
+                                <span id="schedule-form-title">Rancang Jadwal Penyetoran</span>
+                            </h3>
+                        </div>
+
+                        <form onsubmit="handleSaveSchedule(event)" class="space-y-3.5">
+                            <input type="hidden" id="schedule-id">
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs font-semibold theme-text-muted mb-1">Tanggal Setor</label>
+                                    <input type="date" id="schedule-date" required class="theme-input w-full border rounded-xl px-3 py-2.5 text-sm font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold theme-text-muted mb-1">Nominal / Anggota (<span id="sched-currency-label">IDR</span>)</label>
+                                    <input type="number" step="any" min="0.01" id="schedule-amount" required class="theme-input w-full border rounded-xl px-3 py-2.5 text-sm font-bold" placeholder="20000">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold theme-text-muted mb-1">Judul / Keterangan Penyetoran</label>
+                                <input type="text" id="schedule-title" required class="theme-input w-full border rounded-xl px-3.5 py-2.5 text-sm" placeholder="Contoh: Setoran Kas Malam Kamis">
+                            </div>
+
+                            <!-- Pilih Anggota Peserta Penyetoran -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-xs font-semibold theme-text-muted">Anggota Peserta Penyetoran</label>
+                                    <div class="space-x-2 text-[11px] font-semibold">
+                                        <button type="button" onclick="toggleAllScheduleMembers(true)" style="color: var(--accent);" class="hover:underline">Pilih Aktif</button>
+                                        <button type="button" onclick="toggleAllScheduleMembers(false)" class="theme-text-muted hover:underline">Kosongkan</button>
+                                    </div>
+                                </div>
+                                <div id="schedule-members-checklist" class="theme-sub border rounded-xl p-2.5 max-h-48 overflow-y-auto space-y-1.5 text-xs">
+                                </div>
+                            </div>
+
+                            <!-- Opsi Auto Potong Tabungan -->
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl theme-sub border cursor-pointer">
+                                <input type="checkbox" id="schedule-auto-deduct" checked class="mt-0.5 rounded">
+                                <span class="text-xs leading-snug">
+                                    <strong>Otomatis potong tabungan anggota</strong> saat tanggal penyetoran sudah tiba atau saat tanggal diklik di kalender.
+                                </span>
+                            </label>
+
+                            <div class="flex gap-2 pt-1">
+                                <button type="submit" class="theme-btn-primary flex-1 py-3 rounded-xl font-semibold text-sm transition shadow-sm">
+                                    Simpan Rancangan
+                                </button>
+                                <button type="button" onclick="resetScheduleForm()" class="px-4 py-3 theme-sub border rounded-xl text-sm font-semibold">
+                                    Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Kolom Kanan: Kalender Interaktif & Detail Tanggal Terpilih -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <!-- Kalender Bulanan Interaktif -->
+                        <div class="theme-card border rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-b theme-border pb-3">
+                                <div>
+                                    <h3 class="font-bold text-base flex items-center gap-2">
+                                        <i class="fa-solid fa-calendar-days" style="color: var(--accent);"></i>
+                                        <span id="calendar-month-title">Desember 2026</span>
+                                    </h3>
+                                    <p class="text-xs theme-text-muted">Klik tanggal pada kalender untuk melihat detail atau memotong tabungan anggota otomatis.</p>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-xl theme-sub border flex items-center justify-center hover:opacity-80" title="Bulan Sebelumnya">
+                                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                                    </button>
+                                    <button type="button" onclick="jumpCalendarToday()" class="px-3 h-9 rounded-xl theme-sub border text-xs font-semibold hover:opacity-80">
+                                        Hari Ini
+                                    </button>
+                                    <button type="button" onclick="changeCalendarMonth(1)" class="w-9 h-9 rounded-xl theme-sub border flex items-center justify-center hover:opacity-80" title="Bulan Berikutnya">
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Legenda Kalender -->
+                            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+                                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Tabungan Terpotong (Lunas)</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Terjadwal / Siap Dipotong</span>
+                                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> Malam Kamis</span>
+                            </div>
+
+                            <!-- Header Hari -->
+                            <div class="grid grid-cols-7 gap-1.5 text-center text-xs font-bold theme-text-muted">
+                                <div class="py-1.5 text-rose-500">Min</div>
+                                <div class="py-1.5">Sen</div>
+                                <div class="py-1.5">Sel</div>
+                                <div class="py-1.5">Rab</div>
+                                <div class="py-1.5" style="color: var(--accent);">Kam</div>
+                                <div class="py-1.5">Jum</div>
+                                <div class="py-1.5">Sab</div>
+                            </div>
+
+                            <!-- Grid Sel Tanggal -->
+                            <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+                        </div>
+
+                        <!-- Panel Detail Tanggal Terpilih & Eksekusi Potong Tabungan -->
+                        <div class="theme-card border rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-b theme-border pb-3">
+                                <div>
+                                    <h4 class="font-bold text-base flex items-center gap-2">
+                                        <i class="fa-solid fa-hand-pointer" style="color: var(--accent);"></i>
+                                        Detail Penyetoran: <span id="selected-date-label">-</span>
+                                    </h4>
+                                    <p class="text-xs theme-text-muted">Klik tombol potong di bawah untuk memotong tabungan anggota secara otomatis dan mencatat Kas Masuk.</p>
+                                </div>
+                                <button type="button" id="btn-execute-date-all" onclick="executeAllSchedulesOnDate(selectedCalendarDate, true)" class="hidden px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-bolt"></i> Potong Tabungan Semua Anggota
+                                </button>
+                            </div>
+
+                            <div id="selected-date-schedules-container" class="space-y-4"></div>
+                        </div>
+
+                        <!-- Daftar Semua Rancangan Jadwal Penyetoran (CRUD Table) -->
+                        <div class="theme-card border rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+                            <h4 class="font-bold text-base flex items-center gap-2 border-b theme-border pb-3">
+                                <i class="fa-solid fa-list-check" style="color: var(--accent);"></i> Daftar Seluruh Rancangan Jadwal Penyetoran
+                            </h4>
+                            <div id="all-schedules-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: MANAJEMEN ANGGOTA & TABUNGAN (CRUD) -->
             <section id="section-members" class="space-y-6 hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Form Tambah / Edit Anggota & Saldo Tabungan -->
                     <div class="lg:col-span-4 theme-card border rounded-2xl p-5 sm:p-6 space-y-4 h-fit shadow-sm">
                         <h3 class="font-bold text-base flex items-center gap-2 border-b theme-border pb-3">
                             <i class="fa-solid fa-user-plus" style="color: var(--accent);"></i>
-                            <span id="member-form-title">Input Nama Anggota</span>
+                            <span id="member-form-title">Input Anggota & Tabungan</span>
                         </h3>
                         <form onsubmit="handleSaveMember(event)" class="space-y-3.5">
                             <input type="hidden" id="member-id">
@@ -406,6 +669,11 @@
                                     <option value="Non-Aktif">Non-Aktif</option>
                                 </select>
                             </div>
+                            <div>
+                                <label class="block text-xs font-semibold theme-text-muted mb-1">Saldo Tabungan (<span id="member-currency-label">IDR</span>)</label>
+                                <input type="number" step="any" id="member-savings" value="0" class="theme-input w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold" placeholder="0">
+                                <p class="text-[11px] theme-text-muted mt-1">Saldo tabungan ini akan otomatis terpotong saat penyetoran dijalankan.</p>
+                            </div>
                             <div class="flex gap-2 pt-1">
                                 <button type="submit" class="theme-btn-primary flex-1 py-3 rounded-xl font-semibold text-sm transition">
                                     Simpan Anggota
@@ -417,33 +685,50 @@
                         </form>
                     </div>
 
-                    <div class="lg:col-span-8 theme-card border rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
-                        <div class="flex items-center justify-between border-b theme-border pb-3">
-                            <h3 class="font-bold text-base flex items-center gap-2">
-                                <i class="fa-solid fa-users" style="color: var(--accent);"></i> Daftar Anggota (<span id="active-member-badge">0</span> Aktif)
-                            </h3>
+                    <!-- Daftar Anggota, Saldo Tabungan & Riwayat Mutasi Tabungan -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <div class="theme-card border rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b theme-border pb-3">
+                                <h3 class="font-bold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-users" style="color: var(--accent);"></i> Daftar Anggota & Tabungan (<span id="active-member-badge">0</span> Aktif)
+                                </h3>
+                                <button type="button" onclick="openTopupModal()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-piggy-bank"></i> Top-Up Tabungan
+                                </button>
+                            </div>
+
+                            <div id="members-mobile-list" class="md:hidden space-y-3"></div>
+
+                            <div class="hidden md:block overflow-x-auto">
+                                <table class="w-full text-left text-sm">
+                                    <thead class="theme-sub border-b theme-border text-xs uppercase theme-text-muted">
+                                        <tr>
+                                            <th class="py-3 px-4">Nama Anggota</th>
+                                            <th class="py-3 px-4">Kontak</th>
+                                            <th class="py-3 px-4">Status</th>
+                                            <th class="py-3 px-4 text-right">Saldo Tabungan</th>
+                                            <th class="py-3 px-4 text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="members-table-body" class="divide-y theme-border"></tbody>
+                                </table>
+                            </div>
                         </div>
 
-                        <div id="members-mobile-list" class="md:hidden space-y-3"></div>
-
-                        <div class="hidden md:block overflow-x-auto">
-                            <table class="w-full text-left text-sm">
-                                <thead class="theme-sub border-b theme-border text-xs uppercase theme-text-muted">
-                                    <tr>
-                                        <th class="py-3 px-4">Nama Anggota</th>
-                                        <th class="py-3 px-4">Kontak</th>
-                                        <th class="py-3 px-4">Status</th>
-                                        <th class="py-3 px-4 text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="members-table-body" class="divide-y theme-border"></tbody>
-                            </table>
+                        <!-- Riwayat Mutasi Tabungan Anggota (CRUD) -->
+                        <div class="theme-card border rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+                            <div class="flex items-center justify-between border-b theme-border pb-3">
+                                <h4 class="font-bold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-receipt" style="color: var(--accent);"></i> Riwayat Mutasi Tabungan Anggota
+                                </h4>
+                            </div>
+                            <div id="savings-logs-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- TAB 3: KALKULATOR PERHITUNGAN & AKSI LANGSUNG KE KAS -->
+            <!-- TAB 4: KALKULATOR PERHITUNGAN & AKSI LANGSUNG KE KAS -->
             <section id="section-calculator" class="space-y-6 hidden">
                 <div class="max-w-xl mx-auto theme-card border rounded-3xl p-5 sm:p-7 space-y-5 shadow-sm">
                     <div class="flex items-center justify-between">
@@ -510,7 +795,7 @@
                 </div>
             </section>
 
-            <!-- TAB 4: PENGATURAN NAMA APP, LOGO, FONT & TEMA -->
+            <!-- TAB 5: PENGATURAN NAMA APP, LOGO, FONT & TEMA -->
             <section id="section-settings" class="space-y-6 hidden">
                 <div class="max-w-2xl mx-auto theme-card border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
                     <h3 class="font-bold text-lg flex items-center gap-2 border-b theme-border pb-3">
@@ -570,7 +855,7 @@
                 </div>
             </section>
 
-            <!-- TAB 5: CLOUD, DATABASE GDRIVE, ARSIP PDF & PETUNJUK OAUTH -->
+            <!-- TAB 6: CLOUD, DATABASE GDRIVE, ARSIP PDF & PETUNJUK OAUTH -->
             <section id="section-cloud" class="space-y-6 hidden">
                 <div class="theme-card border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b theme-border pb-4">
@@ -626,31 +911,35 @@
         </main>
 
         <!-- MOBILE BOTTOM NAVIGATION BAR (< md) -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 theme-card border-t z-30 grid grid-cols-5 h-16 shadow-lg">
-            <button type="button" onclick="switchTab('dashboard')" id="mnav-dashboard" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold" style="color: var(--accent);">
-                <i class="fa-solid fa-wallet text-base"></i>
+        <nav class="md:hidden fixed bottom-0 inset-x-0 theme-card border-t z-30 grid grid-cols-6 h-16 shadow-lg">
+            <button type="button" onclick="switchTab('dashboard')" id="mnav-dashboard" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold" style="color: var(--accent);">
+                <i class="fa-solid fa-wallet text-sm"></i>
                 <span>Kas</span>
             </button>
-            <button type="button" onclick="switchTab('members')" id="mnav-members" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold theme-text-muted">
-                <i class="fa-solid fa-users text-base"></i>
-                <span>Anggota</span>
+            <button type="button" onclick="switchTab('calendar')" id="mnav-calendar" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold theme-text-muted">
+                <i class="fa-solid fa-calendar-days text-sm"></i>
+                <span>Kalender</span>
             </button>
-            <button type="button" onclick="switchTab('calculator')" id="mnav-calculator" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold theme-text-muted">
-                <i class="fa-solid fa-calculator text-base"></i>
+            <button type="button" onclick="switchTab('members')" id="mnav-members" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold theme-text-muted">
+                <i class="fa-solid fa-users text-sm"></i>
+                <span>Tabungan</span>
+            </button>
+            <button type="button" onclick="switchTab('calculator')" id="mnav-calculator" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold theme-text-muted">
+                <i class="fa-solid fa-calculator text-sm"></i>
                 <span>Hitung</span>
             </button>
-            <button type="button" onclick="switchTab('settings')" id="mnav-settings" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold theme-text-muted">
-                <i class="fa-solid fa-palette text-base"></i>
+            <button type="button" onclick="switchTab('settings')" id="mnav-settings" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold theme-text-muted">
+                <i class="fa-solid fa-palette text-sm"></i>
                 <span>Tema</span>
             </button>
-            <button type="button" onclick="switchTab('cloud')" id="mnav-cloud" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[11px] font-semibold theme-text-muted">
-                <i class="fa-brands fa-google-drive text-base"></i>
+            <button type="button" onclick="switchTab('cloud')" id="mnav-cloud" class="mnav-btn flex flex-col items-center justify-center gap-1 text-[10px] font-semibold theme-text-muted">
+                <i class="fa-brands fa-google-drive text-sm"></i>
                 <span>Cloud</span>
             </button>
         </nav>
     </div>
 
-    <!-- LOGIKA APLIKASI (GOOGLE DRIVE OAUTH + CACHE LOKAL) -->
+    <!-- LOGIKA APLIKASI (KALENDER PENYETORAN, TABUNGAN OTOMATIS, CRUD LENGKAP & GDRIVE) -->
     <script>
         const THEMES = {
             'bright-sky': {
@@ -747,6 +1036,11 @@
             CHF: { symbol: 'CHF', locale: 'de-CH', rate: 0.000055, decimals: 2 }
         };
 
+        const MONTH_NAMES_ID = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+
         function getDefaultState() {
             return {
                 currency: 'IDR',
@@ -760,7 +1054,9 @@
                     theme: 'bright-sky'
                 },
                 members: [],
-                transactions: []
+                transactions: [],
+                depositSchedules: [],
+                savingsLogs: []
             };
         }
 
@@ -770,11 +1066,27 @@
         let isSyncingDrive = false;
         let state = getDefaultState();
 
-        // Helper tanggal lokal YYYY-MM-DD
+        // State Kalender
+        let calendarYear = new Date().getFullYear();
+        let calendarMonth = new Date().getMonth();
+        let selectedCalendarDate = getTodayLocalISO();
+
         function getTodayLocalISO() {
             const now = new Date();
             const offset = now.getTimezoneOffset() * 60000;
             return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+        }
+
+        function formatDateReadableID(isoDate) {
+            if (!isoDate) return '-';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            const y = parseInt(parts[0], 10);
+            const m = parseInt(parts[1], 10) - 1;
+            const d = parseInt(parts[2], 10);
+            const dt = new Date(y, m, d);
+            const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            return `${dayNames[dt.getDay()]}, ${d} ${MONTH_NAMES_ID[m] || ''} ${y}`;
         }
 
         // Parser Aritmatika Aman untuk Kalkulator
@@ -853,7 +1165,11 @@
         window.addEventListener('DOMContentLoaded', () => {
             loadLocalCache();
             applyAppearance();
-            document.getElementById('trans-date').value = getTodayLocalISO();
+            const today = getTodayLocalISO();
+            selectedCalendarDate = today;
+            document.getElementById('trans-date').value = today;
+            document.getElementById('schedule-date').value = today;
+            document.getElementById('topup-date').value = today;
             document.getElementById('gdrive-client-id-display').value = window.PERMANENT_GDRIVE_CLIENT_ID || '';
 
             const lastEmail = localStorage.getItem('mkk_last_gdrive_email');
@@ -984,12 +1300,13 @@
             document.getElementById('app-wrapper').classList.add('hidden');
         };
 
-        function enterApp() {
+        async function enterApp() {
             document.getElementById('auth-modal').classList.add('hidden');
             document.getElementById('app-wrapper').classList.remove('hidden');
             document.getElementById('user-display-email').textContent = currentUser?.email || 'Google Drive Cloud';
             applyAppearance();
             switchTab('dashboard');
+            await runAutomaticDueDeductions();
             renderAll();
         }
 
@@ -998,24 +1315,45 @@
         };
 
         // Penyimpanan Lokal & Sinkronisasi Google Drive
-        const LOCAL_CACHE_KEY = 'mkk_gdrive_state_v5';
+        const LOCAL_CACHE_KEY = 'mkk_gdrive_state_v6';
+
+        function normalizeState(rawParsed) {
+            const def = getDefaultState();
+            const merged = {
+                ...def,
+                ...(rawParsed || {}),
+                config: { ...def.config, ...(rawParsed?.config || {}) },
+                members: Array.isArray(rawParsed?.members) ? rawParsed.members.map(m => ({
+                    ...m,
+                    savingsIDR: Number(m.savingsIDR) || 0
+                })) : [],
+                transactions: Array.isArray(rawParsed?.transactions) ? rawParsed.transactions.map(t => ({
+                    source: 'DIRECT',
+                    status: 'COMPLETED',
+                    ...t,
+                    amountIDR: Number(t.amountIDR) || 0
+                })) : [],
+                depositSchedules: Array.isArray(rawParsed?.depositSchedules) ? rawParsed.depositSchedules.map(s => ({
+                    autoDeductOnDate: true,
+                    memberIds: [],
+                    processedMemberIds: [],
+                    ...s,
+                    amountIDR: Number(s.amountIDR) || 0
+                })) : [],
+                savingsLogs: Array.isArray(rawParsed?.savingsLogs) ? rawParsed.savingsLogs : []
+            };
+            return merged;
+        }
 
         function saveLocalCache() {
             localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state));
         }
 
         function loadLocalCache() {
-            const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+            const raw = localStorage.getItem(LOCAL_CACHE_KEY) || localStorage.getItem('mkk_gdrive_state_v5');
             if (raw) {
                 try {
-                    const parsed = JSON.parse(raw);
-                    state = {
-                        ...getDefaultState(),
-                        ...parsed,
-                        config: { ...getDefaultState().config, ...(parsed.config || {}) },
-                        members: Array.isArray(parsed.members) ? parsed.members : [],
-                        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : []
-                    };
+                    state = normalizeState(JSON.parse(raw));
                 } catch (e) {}
             }
         }
@@ -1056,20 +1394,15 @@
                     if (!fileRes.ok) return false;
                     const dbData = await fileRes.json();
                     if (dbData && Array.isArray(dbData.transactions)) {
-                        state = {
-                            ...getDefaultState(),
-                            ...dbData,
-                            config: { ...getDefaultState().config, ...(dbData.config || {}) },
-                            members: Array.isArray(dbData.members) ? dbData.members : [],
-                            transactions: Array.isArray(dbData.transactions) ? dbData.transactions : []
-                        };
+                        state = normalizeState(dbData);
+                        await runAutomaticDueDeductions(false);
                         saveLocalCache();
                         applyAppearance();
                         renderAll();
                         updateGDriveStatus(true, new Date().toLocaleTimeString('id-ID'));
                         return true;
                     }
-                } else if (state.transactions.length > 0 || state.members.length > 0) {
+                } else if (state.transactions.length > 0 || state.members.length > 0 || state.depositSchedules.length > 0) {
                     await syncToGoogleDrive(true);
                 }
             } catch (err) {
@@ -1100,7 +1433,6 @@
 
                 let res;
                 if (gdriveDbFileId) {
-                    // PATCH konten langsung dengan uploadType=media (lebih stabil & bebas masalah boundary)
                     res = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${gdriveDbFileId}?uploadType=media`, {
                         method: 'PATCH',
                         headers: {
@@ -1110,7 +1442,6 @@
                         body: content
                     });
                 } else {
-                    // POST file baru menggunakan CRLF (\r\n) yang valid sesuai RFC 2387
                     const metadata = { name: 'malam_kamis_iuran_db.json', mimeType: 'application/json' };
                     const boundary = '-------314159265358979323846';
                     const body =
@@ -1159,7 +1490,7 @@
         };
 
         window.switchTab = function(tabName) {
-            ['dashboard', 'members', 'calculator', 'settings', 'cloud'].forEach(t => {
+            ['dashboard', 'calendar', 'members', 'calculator', 'settings', 'cloud'].forEach(t => {
                 document.getElementById('section-' + t).classList.toggle('hidden', t !== tabName);
                 const dBtn = document.getElementById('nav-' + t);
                 if (dBtn) {
@@ -1184,6 +1515,10 @@
                     }
                 }
             });
+            if (tabName === 'calendar') {
+                renderCalendar();
+                renderSelectedDateDetail();
+            }
         };
 
         function toSelectedCurrency(amountIDR) {
@@ -1211,9 +1546,11 @@
             const c = CURRENCIES[newCur] || CURRENCIES.IDR;
             document.getElementById('currency-select').value = newCur;
             document.getElementById('input-currency-label').textContent = newCur;
+            document.getElementById('sched-currency-label').textContent = newCur;
+            document.getElementById('member-currency-label').textContent = newCur;
+            document.getElementById('topup-currency-label').textContent = newCur;
             document.getElementById('calc-currency-badge').textContent = newCur;
 
-            // Konversi tampilan kalkulator jika memiliki nilai tersimpan
             if (state.lastCalcIDR > 0) {
                 const convertedCalc = Number(toSelectedCurrency(state.lastCalcIDR).toFixed(c.decimals));
                 calcExpr = String(convertedCalc);
@@ -1253,6 +1590,9 @@
             document.getElementById('header-theme-select').value = theme;
             document.getElementById('currency-select').value = state.currency;
             document.getElementById('input-currency-label').textContent = state.currency;
+            document.getElementById('sched-currency-label').textContent = state.currency;
+            document.getElementById('member-currency-label').textContent = state.currency;
+            document.getElementById('topup-currency-label').textContent = state.currency;
             document.getElementById('calc-currency-badge').textContent = state.currency;
         }
 
@@ -1273,20 +1613,177 @@
             alert('Tampilan berhasil diperbarui!');
         };
 
-        // CRUD Anggota
+        // =====================================================================
+        // HELPER PEMOTONGAN & PENGEMBALIAN TABUNGAN ANGGOTA
+        // =====================================================================
+        function findMemberByIdOrName(memberId, memberName) {
+            if (memberId) {
+                const byId = state.members.find(m => m.id === memberId);
+                if (byId) return byId;
+            }
+            if (memberName) {
+                return state.members.find(m => m.name.toLowerCase() === memberName.toLowerCase()) || null;
+            }
+            return null;
+        }
+
+        function adjustMemberSavings(member, deltaIDR, logType, note, dateStr = getTodayLocalISO(), refId = '') {
+            if (!member || !deltaIDR) return;
+            member.savingsIDR = (Number(member.savingsIDR) || 0) + deltaIDR;
+            state.savingsLogs.unshift({
+                id: 'slog_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                date: dateStr,
+                memberId: member.id,
+                memberName: member.name,
+                type: logType, // 'TOPUP' | 'DEDUCT' | 'REFUND' | 'ADJUST'
+                amountIDR: Math.abs(deltaIDR),
+                signedIDR: deltaIDR,
+                note: note || '',
+                refId: refId || ''
+            });
+        }
+
+        /**
+         * Menjalankan pemotongan tabungan otomatis untuk:
+         * 1. Rancangan jadwal kalender yang tanggal penyetorannya sudah tiba (schedule.date <= today)
+         * 2. Transaksi penyetoran terjadwal (source === 'SAVINGS_DEDUCT' && status === 'SCHEDULED' && date <= today)
+         */
+        async function runAutomaticDueDeductions(shouldPersist = true) {
+            const today = getTodayLocalISO();
+            let deductedCount = 0;
+            let totalDeductedIDR = 0;
+
+            // 1. Proses Jadwal Penyetoran di Kalender yang sudah jatuh tempo & autoDeductOnDate aktif
+            state.depositSchedules.forEach(sched => {
+                if (!sched.autoDeductOnDate) return;
+                if (sched.date > today) return;
+
+                const processed = new Set(sched.processedMemberIds || []);
+                (sched.memberIds || []).forEach(mbrId => {
+                    if (processed.has(mbrId)) return;
+                    const member = state.members.find(m => m.id === mbrId);
+                    if (!member) return;
+
+                    const amt = Number(sched.amountIDR) || 0;
+                    if (amt <= 0) return;
+
+                    // Potong tabungan anggota
+                    adjustMemberSavings(
+                        member,
+                        -amt,
+                        'DEDUCT',
+                        `Potong Otomatis Jadwal: ${sched.title}`,
+                        sched.date,
+                        sched.id
+                    );
+
+                    // Catat Kas Masuk di Riwayat
+                    state.transactions.push({
+                        id: 'trx_cal_' + sched.id + '_' + member.id,
+                        type: 'IN',
+                        date: sched.date,
+                        memberId: member.id,
+                        memberName: member.name,
+                        amountIDR: amt,
+                        desc: `${sched.title} (Auto-Potong Tabungan)`,
+                        source: 'CALENDAR_AUTO',
+                        scheduleId: sched.id,
+                        status: 'COMPLETED'
+                    });
+
+                    processed.add(mbrId);
+                    deductedCount++;
+                    totalDeductedIDR += amt;
+                });
+                sched.processedMemberIds = Array.from(processed);
+            });
+
+            // 2. Proses Transaksi Penyetoran Terjadwal yang sudah masuk tanggal penyetoran
+            state.transactions.forEach(trx => {
+                if (trx.source === 'SAVINGS_DEDUCT' && trx.status === 'SCHEDULED' && trx.date <= today) {
+                    const member = findMemberByIdOrName(trx.memberId, trx.memberName);
+                    const amt = Number(trx.amountIDR) || 0;
+                    if (member && amt > 0) {
+                        adjustMemberSavings(
+                            member,
+                            -amt,
+                            'DEDUCT',
+                            `Potong Otomatis Setoran: ${trx.desc}`,
+                            trx.date,
+                            trx.id
+                        );
+                        trx.status = 'COMPLETED';
+                        deductedCount++;
+                        totalDeductedIDR += amt;
+                    }
+                }
+            });
+
+            if (deductedCount > 0) {
+                const banner = document.getElementById('auto-deduct-banner');
+                const bannerText = document.getElementById('auto-deduct-banner-text');
+                if (banner && bannerText) {
+                    bannerText.textContent = `${deductedCount} penyetoran anggota telah jatuh tempo dan otomatis memotong tabungan sebesar ${formatMoney(totalDeductedIDR)}.`;
+                    banner.classList.remove('hidden');
+                }
+                if (shouldPersist) {
+                    await persistAll();
+                }
+            }
+        }
+
+        // =====================================================================
+        // CRUD ANGGOTA & TOP-UP TABUNGAN
+        // =====================================================================
         window.handleSaveMember = function(e) {
             e.preventDefault();
             const id = document.getElementById('member-id').value;
             const name = document.getElementById('member-name').value.trim();
             const phone = document.getElementById('member-phone').value.trim();
             const status = document.getElementById('member-status').value;
+            const rawSavings = parseFloat(document.getElementById('member-savings').value) || 0;
+            const newSavingsIDR = toBaseIDR(rawSavings);
 
             if (!name) return;
 
             if (id) {
-                state.members = state.members.map(m => m.id === id ? { id, name, phone, status } : m);
+                const existing = state.members.find(m => m.id === id);
+                if (existing) {
+                    const oldSavings = Number(existing.savingsIDR) || 0;
+                    const diff = newSavingsIDR - oldSavings;
+                    existing.name = name;
+                    existing.phone = phone;
+                    existing.status = status;
+                    if (Math.abs(diff) > 0.0001) {
+                        adjustMemberSavings(
+                            existing,
+                            diff,
+                            diff > 0 ? 'TOPUP' : 'ADJUST',
+                            'Penyesuaian saldo tabungan anggota',
+                            getTodayLocalISO(),
+                            existing.id
+                        );
+                    }
+                }
             } else {
-                state.members.push({ id: 'mbr_' + Date.now(), name, phone, status });
+                const newMember = {
+                    id: 'mbr_' + Date.now(),
+                    name,
+                    phone,
+                    status,
+                    savingsIDR: 0
+                };
+                state.members.push(newMember);
+                if (newSavingsIDR > 0) {
+                    adjustMemberSavings(
+                        newMember,
+                        newSavingsIDR,
+                        'TOPUP',
+                        'Saldo awal tabungan anggota',
+                        getTodayLocalISO(),
+                        newMember.id
+                    );
+                }
             }
             resetMemberForm();
             persistAll();
@@ -1295,11 +1792,14 @@
         window.editMember = function(id) {
             const m = state.members.find(x => x.id === id);
             if (!m) return;
+            const c = CURRENCIES[state.currency] || CURRENCIES.IDR;
             document.getElementById('member-id').value = m.id;
             document.getElementById('member-name').value = m.name;
             document.getElementById('member-phone').value = m.phone || '';
             document.getElementById('member-status').value = m.status || 'Anggota Aktif';
-            document.getElementById('member-form-title').textContent = 'Edit Data Anggota';
+            document.getElementById('member-savings').value = Number(toSelectedCurrency(m.savingsIDR || 0).toFixed(c.decimals));
+            document.getElementById('member-form-title').textContent = 'Edit Anggota & Tabungan';
+            switchTab('members');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
@@ -1317,10 +1817,76 @@
             document.getElementById('member-name').value = '';
             document.getElementById('member-phone').value = '';
             document.getElementById('member-status').value = 'Anggota Aktif';
-            document.getElementById('member-form-title').textContent = 'Input Nama Anggota';
+            document.getElementById('member-savings').value = '0';
+            document.getElementById('member-form-title').textContent = 'Input Anggota & Tabungan';
         };
 
-        // Mode Nominal Manual & Otomatis
+        // Modal Top-Up Tabungan Anggota
+        window.openTopupModal = function(preselectedMemberId = '') {
+            if (state.members.length === 0) {
+                alert('Tambahkan data anggota terlebih dahulu di tab Anggota & Tabungan.');
+                switchTab('members');
+                return;
+            }
+            const sel = document.getElementById('topup-member-id');
+            sel.innerHTML = '';
+            state.members.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.id;
+                opt.textContent = `${m.name} (Saldo: ${formatMoney(m.savingsIDR || 0)})`;
+                sel.appendChild(opt);
+            });
+            if (preselectedMemberId) {
+                sel.value = preselectedMemberId;
+            }
+            document.getElementById('topup-log-id').value = '';
+            document.getElementById('topup-date').value = getTodayLocalISO();
+            document.getElementById('topup-amount').value = '';
+            document.getElementById('topup-note').value = '';
+            document.getElementById('topup-modal').classList.remove('hidden');
+        };
+
+        window.closeTopupModal = function() {
+            document.getElementById('topup-modal').classList.add('hidden');
+        };
+
+        window.handleSaveTopup = function(e) {
+            e.preventDefault();
+            const memberId = document.getElementById('topup-member-id').value;
+            const date = document.getElementById('topup-date').value || getTodayLocalISO();
+            const rawAmt = parseFloat(document.getElementById('topup-amount').value) || 0;
+            const amtIDR = toBaseIDR(rawAmt);
+            const note = document.getElementById('topup-note').value.trim() || 'Top-up saldo tabungan';
+
+            if (amtIDR <= 0) {
+                alert('Nominal top-up harus lebih dari 0.');
+                return;
+            }
+            const member = state.members.find(m => m.id === memberId);
+            if (!member) return;
+
+            adjustMemberSavings(member, amtIDR, 'TOPUP', note, date, member.id);
+            closeTopupModal();
+            persistAll();
+        };
+
+        window.deleteSavingsLog = function(logId) {
+            const log = state.savingsLogs.find(l => l.id === logId);
+            if (!log) return;
+            if (!confirm('Hapus riwayat mutasi tabungan ini dan kembalikan perubahan saldonya?')) return;
+
+            const member = state.members.find(m => m.id === log.memberId);
+            if (member) {
+                const signed = Number(log.signedIDR) || (log.type === 'DEDUCT' ? -Number(log.amountIDR) : Number(log.amountIDR));
+                member.savingsIDR = (Number(member.savingsIDR) || 0) - signed;
+            }
+            state.savingsLogs = state.savingsLogs.filter(l => l.id !== logId);
+            persistAll();
+        };
+
+        // =====================================================================
+        // MODE NOMINAL MANUAL & OTOMATIS
+        // =====================================================================
         window.setAmountMode = function(mode) {
             state.amountMode = mode;
             const manualBtn = document.getElementById('mode-manual-btn');
@@ -1337,6 +1903,7 @@
                 autoBtn.className = 'px-2.5 py-1 rounded-md font-semibold theme-text-muted transition';
                 panel.classList.add('hidden');
             }
+            updateSavingsPreviewInfo();
         };
 
         window.saveRoutineRate = function(val) {
@@ -1367,22 +1934,85 @@
                 targetIDR = state.routineRateIDR || 0;
             }
             amountInput.value = Number(toSelectedCurrency(targetIDR).toFixed(c.decimals));
+            updateSavingsPreviewInfo();
         };
 
-        // CRUD Transaksi Kas Masuk & Keluar
+        // =====================================================================
+        // CRUD PENGINPUTAN PENYETORAN & RIWAYAT KAS
+        // =====================================================================
+        window.handleTransSourceChange = function(sourceVal) {
+            const typeSel = document.getElementById('trans-type');
+            const hint = document.getElementById('trans-source-hint');
+            if (sourceVal === 'SAVINGS_DEDUCT') {
+                typeSel.value = 'IN';
+                hint.textContent = 'Tabungan anggota otomatis terpotong saat sudah masuk tanggal penyetoran.';
+            } else {
+                hint.textContent = 'Transaksi kas tunai/transfer langsung tanpa memotong tabungan anggota.';
+            }
+            updateSavingsPreviewInfo();
+        };
+
         window.toggleCustomMemberInput = function(val) {
             const customInput = document.getElementById('trans-member-custom');
             customInput.classList.toggle('hidden', val !== '__CUSTOM__');
         };
 
+        window.updateSavingsPreviewInfo = function() {
+            const selVal = document.getElementById('trans-member-select').value;
+            const box = document.getElementById('selected-member-savings-box');
+            const valEl = document.getElementById('selected-member-savings-val');
+            const source = document.getElementById('trans-source').value;
+
+            if (!selVal || selVal === '__CUSTOM__') {
+                box.classList.add('hidden');
+                return;
+            }
+            const member = state.members.find(m => m.id === selVal || m.name === selVal);
+            if (!member) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            const sav = Number(member.savingsIDR) || 0;
+            const rawAmt = parseFloat(document.getElementById('trans-amount').value) || 0;
+            const amtIDR = toBaseIDR(rawAmt);
+
+            if (source === 'SAVINGS_DEDUCT' && amtIDR > 0) {
+                const sisa = sav - amtIDR;
+                valEl.textContent = `${formatMoney(sav)} → Sisa: ${formatMoney(sisa)}`;
+                valEl.className = sisa >= 0 ? 'font-bold text-emerald-600' : 'font-bold text-rose-600';
+            } else {
+                valEl.textContent = formatMoney(sav);
+                valEl.className = sav >= 0 ? 'font-bold text-emerald-600' : 'font-bold text-rose-600';
+            }
+        };
+
         window.handleSaveTransaction = function(e) {
             e.preventDefault();
             const id = document.getElementById('trans-id').value;
-            const type = document.getElementById('trans-type').value;
+            const source = document.getElementById('trans-source').value;
+            let type = document.getElementById('trans-type').value;
+            if (source === 'SAVINGS_DEDUCT') {
+                type = 'IN';
+            }
             const date = document.getElementById('trans-date').value || getTodayLocalISO();
-            const selMember = document.getElementById('trans-member-select').value;
+            const selMemberVal = document.getElementById('trans-member-select').value;
             const customMember = document.getElementById('trans-member-custom').value.trim();
-            const memberName = selMember === '__CUSTOM__' ? (customMember || 'Umum') : selMember;
+
+            let memberObj = null;
+            let memberName = 'Umum';
+            if (selMemberVal === '__CUSTOM__') {
+                memberName = customMember || 'Umum';
+            } else {
+                memberObj = state.members.find(m => m.id === selMemberVal || m.name === selMemberVal) || null;
+                memberName = memberObj ? memberObj.name : selMemberVal;
+            }
+
+            if (source === 'SAVINGS_DEDUCT' && !memberObj) {
+                alert('Untuk metode Potong Tabungan Anggota, silakan pilih anggota yang terdaftar.');
+                return;
+            }
+
             const rawAmount = parseFloat(document.getElementById('trans-amount').value) || 0;
             const amountIDR = toBaseIDR(rawAmount);
             const desc = document.getElementById('trans-desc').value.trim();
@@ -1392,22 +2022,104 @@
                 return;
             }
 
+            const today = getTodayLocalISO();
+            const isDueNow = date <= today;
+
+            // Jika Edit transaksi lama: kembalikan efek pemotongan tabungan sebelumnya terlebih dahulu
+            let existingTrx = null;
             if (id) {
-                state.transactions = state.transactions.map(t =>
-                    t.id === id ? { id, type, date, memberName, amountIDR, desc } : t
-                );
-            } else {
-                state.transactions.push({
-                    id: 'trx_' + Date.now(),
-                    type,
-                    date,
-                    memberName,
-                    amountIDR,
-                    desc
-                });
+                existingTrx = state.transactions.find(t => t.id === id);
+                if (existingTrx && (existingTrx.source === 'SAVINGS_DEDUCT' || existingTrx.source === 'CALENDAR_AUTO') && existingTrx.status === 'COMPLETED') {
+                    const prevMember = findMemberByIdOrName(existingTrx.memberId, existingTrx.memberName);
+                    if (prevMember) {
+                        adjustMemberSavings(
+                            prevMember,
+                            Number(existingTrx.amountIDR) || 0,
+                            'REFUND',
+                            `Koreksi edit riwayat: ${existingTrx.desc}`,
+                            today,
+                            existingTrx.id
+                        );
+                    }
+                }
             }
+
+            // Cek saldo tabungan jika akan langsung dipotong hari ini
+            if (source === 'SAVINGS_DEDUCT' && isDueNow && memberObj) {
+                const currentSav = Number(memberObj.savingsIDR) || 0;
+                if (currentSav < amountIDR) {
+                    const proceed = confirm(
+                        `Saldo tabungan ${memberObj.name} saat ini (${formatMoney(currentSav)}) lebih kecil dari nominal penyetoran (${formatMoney(amountIDR)}).\n\nTetap lanjutkan pemotongan otomatis?`
+                    );
+                    if (!proceed) {
+                        // Jika batal saat edit, kembalikan potongan lama agar tidak hilang
+                        if (existingTrx && (existingTrx.source === 'SAVINGS_DEDUCT' || existingTrx.source === 'CALENDAR_AUTO') && existingTrx.status === 'COMPLETED') {
+                            const prevMember = findMemberByIdOrName(existingTrx.memberId, existingTrx.memberName);
+                            if (prevMember) {
+                                adjustMemberSavings(prevMember, -(Number(existingTrx.amountIDR) || 0), 'DEDUCT', `Batal edit: ${existingTrx.desc}`, existingTrx.date, existingTrx.id);
+                            }
+                        }
+                        persistAll();
+                        return;
+                    }
+                }
+            }
+
+            const trxId = id || ('trx_' + Date.now());
+            let status = 'COMPLETED';
+
+            if (source === 'SAVINGS_DEDUCT') {
+                if (isDueNow && memberObj) {
+                    adjustMemberSavings(
+                        memberObj,
+                        -amountIDR,
+                        'DEDUCT',
+                        `Setoran Penyetoran: ${desc}`,
+                        date,
+                        trxId
+                    );
+                    status = 'COMPLETED';
+                } else {
+                    status = 'SCHEDULED';
+                }
+            }
+
+            const updatedObj = {
+                id: trxId,
+                type,
+                date,
+                memberId: memberObj ? memberObj.id : '',
+                memberName,
+                amountIDR,
+                desc,
+                source,
+                scheduleId: existingTrx?.scheduleId || '',
+                status
+            };
+
+            if (id) {
+                state.transactions = state.transactions.map(t => t.id === id ? updatedObj : t);
+            } else {
+                state.transactions.push(updatedObj);
+            }
+
             resetTransForm();
             persistAll();
+        };
+
+        window.executeScheduledTransactionNow = function(trxId) {
+            const trx = state.transactions.find(t => t.id === trxId);
+            if (!trx || trx.status !== 'SCHEDULED') return;
+            const member = findMemberByIdOrName(trx.memberId, trx.memberName);
+            if (!member) {
+                alert('Data anggota tidak ditemukan.');
+                return;
+            }
+            const amt = Number(trx.amountIDR) || 0;
+            adjustMemberSavings(member, -amt, 'DEDUCT', `Eksekusi Setoran: ${trx.desc}`, getTodayLocalISO(), trx.id);
+            trx.status = 'COMPLETED';
+            persistAll();
+            alert(`Tabungan ${member.name} sebesar ${formatMoney(amt)} berhasil dipotong otomatis!`);
         };
 
         window.editTransaction = function(id) {
@@ -1416,14 +2128,20 @@
             const c = CURRENCIES[state.currency] || CURRENCIES.IDR;
 
             document.getElementById('trans-id').value = t.id;
+            document.getElementById('trans-source').value = t.source === 'CALENDAR_AUTO' ? 'SAVINGS_DEDUCT' : (t.source || 'DIRECT');
             document.getElementById('trans-type').value = t.type;
             document.getElementById('trans-date').value = t.date;
 
             const sel = document.getElementById('trans-member-select');
-            const existsInOptions = Array.from(sel.options).some(opt => opt.value === t.memberName);
-            if (existsInOptions) {
-                sel.value = t.memberName;
-                toggleCustomMemberInput(t.memberName);
+            const byIdOpt = t.memberId && Array.from(sel.options).some(opt => opt.value === t.memberId);
+            const byNameOpt = Array.from(sel.options).find(opt => opt.textContent.startsWith(t.memberName + ' ('));
+
+            if (byIdOpt) {
+                sel.value = t.memberId;
+                toggleCustomMemberInput(t.memberId);
+            } else if (byNameOpt) {
+                sel.value = byNameOpt.value;
+                toggleCustomMemberInput(byNameOpt.value);
             } else {
                 sel.value = '__CUSTOM__';
                 toggleCustomMemberInput('__CUSTOM__');
@@ -1433,14 +2151,47 @@
             setAmountMode('manual');
             document.getElementById('trans-amount').value = Number(toSelectedCurrency(t.amountIDR).toFixed(c.decimals));
             document.getElementById('trans-desc').value = t.desc;
-            document.getElementById('trans-form-title').textContent = 'Edit Transaksi Kas';
+            document.getElementById('trans-form-title').textContent = 'Edit Riwayat Transaksi';
+            document.getElementById('trans-submit-btn').textContent = 'Perbarui Transaksi';
+            document.getElementById('trans-edit-badge').classList.remove('hidden');
+            updateSavingsPreviewInfo();
             switchTab('dashboard');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         window.deleteTransaction = function(id) {
-            if (!confirm('Hapus transaksi ini?')) return;
-            state.transactions = state.transactions.filter(t => t.id !== id);
+            const t = state.transactions.find(x => x.id === id);
+            if (!t) return;
+
+            const isSavingsDeducted = (t.source === 'SAVINGS_DEDUCT' || t.source === 'CALENDAR_AUTO') && t.status === 'COMPLETED';
+            const msg = isSavingsDeducted
+                ? `Hapus riwayat "${t.desc}"?\n\nDana sebesar ${formatMoney(t.amountIDR)} akan otomatis dikembalikan ke tabungan ${t.memberName}.`
+                : `Hapus riwayat transaksi "${t.desc}"?`;
+
+            if (!confirm(msg)) return;
+
+            if (isSavingsDeducted) {
+                const member = findMemberByIdOrName(t.memberId, t.memberName);
+                if (member) {
+                    adjustMemberSavings(
+                        member,
+                        Number(t.amountIDR) || 0,
+                        'REFUND',
+                        `Pengembalian hapus riwayat: ${t.desc}`,
+                        getTodayLocalISO(),
+                        t.id
+                    );
+                }
+                // Jika transaksi berasal dari jadwal kalender, buka kembali status anggota pada jadwal tersebut
+                if (t.scheduleId) {
+                    const sched = state.depositSchedules.find(s => s.id === t.scheduleId);
+                    if (sched && Array.isArray(sched.processedMemberIds)) {
+                        sched.processedMemberIds = sched.processedMemberIds.filter(mId => mId !== t.memberId);
+                    }
+                }
+            }
+
+            state.transactions = state.transactions.filter(x => x.id !== id);
             if (document.getElementById('trans-id').value === id) {
                 resetTransForm();
             }
@@ -1449,21 +2200,548 @@
 
         window.resetTransForm = function() {
             document.getElementById('trans-id').value = '';
+            document.getElementById('trans-source').value = 'SAVINGS_DEDUCT';
             document.getElementById('trans-type').value = 'IN';
             document.getElementById('trans-amount').value = '';
             document.getElementById('trans-desc').value = '';
             document.getElementById('trans-member-custom').value = '';
             document.getElementById('trans-date').value = getTodayLocalISO();
-            document.getElementById('trans-form-title').textContent = 'Catat Kas Masuk / Keluar';
+            document.getElementById('trans-form-title').textContent = 'Input Kas / Penyetoran';
+            document.getElementById('trans-submit-btn').textContent = 'Simpan Penyetoran';
+            document.getElementById('trans-edit-badge').classList.add('hidden');
             setAmountMode('manual');
             const sel = document.getElementById('trans-member-select');
             if (sel && sel.options.length > 0) {
                 sel.selectedIndex = 0;
                 toggleCustomMemberInput(sel.value);
             }
+            updateSavingsPreviewInfo();
         };
 
-        // Kalkulator & Tombol Langsung ke Kas
+        // =====================================================================
+        // PERANCANGAN KALENDER PENYETORAN & KLIK POTONG TABUNGAN OTOMATIS
+        // =====================================================================
+        function renderScheduleMemberChecklist(selectedIds = null) {
+            const container = document.getElementById('schedule-members-checklist');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (state.members.length === 0) {
+                container.innerHTML = `<div class="py-3 text-center theme-text-muted">Belum ada data anggota. Tambahkan anggota di tab Tabungan.</div>`;
+                return;
+            }
+
+            state.members.forEach(m => {
+                const isChecked = selectedIds !== null
+                    ? selectedIds.includes(m.id)
+                    : (m.status !== 'Non-Aktif');
+                const sav = Number(m.savingsIDR) || 0;
+                const savColor = sav > 0 ? 'text-emerald-600' : 'text-amber-600';
+
+                container.innerHTML += `
+                    <label class="flex items-center justify-between gap-2 p-2 rounded-lg theme-card border cursor-pointer hover:opacity-90">
+                        <span class="flex items-center gap-2 min-w-0">
+                            <input type="checkbox" class="sched-member-cb rounded" value="${escapeHtml(m.id)}" ${isChecked ? 'checked' : ''}>
+                            <span class="font-semibold truncate">${escapeHtml(m.name)}</span>
+                        </span>
+                        <span class="font-mono font-bold ${savColor} shrink-0">${formatMoney(sav)}</span>
+                    </label>
+                `;
+            });
+        }
+
+        window.toggleAllScheduleMembers = function(selectActive) {
+            document.querySelectorAll('.sched-member-cb').forEach(cb => {
+                if (!selectActive) {
+                    cb.checked = false;
+                } else {
+                    const m = state.members.find(x => x.id === cb.value);
+                    cb.checked = m ? m.status !== 'Non-Aktif' : true;
+                }
+            });
+        };
+
+        window.handleSaveSchedule = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('schedule-id').value;
+            const date = document.getElementById('schedule-date').value || selectedCalendarDate || getTodayLocalISO();
+            const rawAmt = parseFloat(document.getElementById('schedule-amount').value) || 0;
+            const amountIDR = toBaseIDR(rawAmt);
+            const title = document.getElementById('schedule-title').value.trim();
+            const autoDeductOnDate = document.getElementById('schedule-auto-deduct').checked;
+
+            const memberIds = Array.from(document.querySelectorAll('.sched-member-cb:checked')).map(cb => cb.value);
+
+            if (!title) return;
+            if (amountIDR <= 0) {
+                alert('Nominal penyetoran harus lebih dari 0.');
+                return;
+            }
+            if (memberIds.length === 0) {
+                alert('Pilih minimal satu anggota peserta penyetoran.');
+                return;
+            }
+
+            if (id) {
+                state.depositSchedules = state.depositSchedules.map(s => {
+                    if (s.id !== id) return s;
+                    return {
+                        ...s,
+                        date,
+                        title,
+                        amountIDR,
+                        memberIds,
+                        autoDeductOnDate
+                    };
+                });
+            } else {
+                state.depositSchedules.push({
+                    id: 'sch_' + Date.now(),
+                    date,
+                    title,
+                    amountIDR,
+                    memberIds,
+                    autoDeductOnDate,
+                    processedMemberIds: []
+                });
+            }
+
+            selectedCalendarDate = date;
+            const parts = date.split('-');
+            if (parts.length === 3) {
+                calendarYear = parseInt(parts[0], 10);
+                calendarMonth = parseInt(parts[1], 10) - 1;
+            }
+
+            resetScheduleForm();
+            await runAutomaticDueDeductions(false);
+            await persistAll();
+        };
+
+        window.editSchedule = function(schedId) {
+            const s = state.depositSchedules.find(x => x.id === schedId);
+            if (!s) return;
+            const c = CURRENCIES[state.currency] || CURRENCIES.IDR;
+
+            document.getElementById('schedule-id').value = s.id;
+            document.getElementById('schedule-date').value = s.date;
+            document.getElementById('schedule-amount').value = Number(toSelectedCurrency(s.amountIDR).toFixed(c.decimals));
+            document.getElementById('schedule-title').value = s.title;
+            document.getElementById('schedule-auto-deduct').checked = Boolean(s.autoDeductOnDate);
+            document.getElementById('schedule-form-title').textContent = 'Edit Rancangan Penyetoran';
+
+            renderScheduleMemberChecklist(s.memberIds || []);
+            switchTab('calendar');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.deleteSchedule = function(schedId) {
+            const s = state.depositSchedules.find(x => x.id === schedId);
+            if (!s) return;
+            const processedCount = (s.processedMemberIds || []).length;
+
+            if (processedCount > 0) {
+                const refund = confirm(
+                    `Jadwal "${s.title}" sudah memotong tabungan ${processedCount} anggota.\n\nKlik OK untuk menghapus jadwal SEKALIGUS mengembalikan dana tabungan anggota & menghapus transaksi kas terkait.`
+                );
+                if (!refund) return;
+
+                (s.processedMemberIds || []).forEach(mbrId => {
+                    const member = state.members.find(m => m.id === mbrId);
+                    if (member) {
+                        adjustMemberSavings(
+                            member,
+                            Number(s.amountIDR) || 0,
+                            'REFUND',
+                            `Pengembalian hapus jadwal: ${s.title}`,
+                            getTodayLocalISO(),
+                            s.id
+                        );
+                    }
+                });
+                state.transactions = state.transactions.filter(t => t.scheduleId !== schedId);
+            } else {
+                if (!confirm(`Hapus rancangan jadwal penyetoran "${s.title}"?`)) return;
+            }
+
+            state.depositSchedules = state.depositSchedules.filter(x => x.id !== schedId);
+            if (document.getElementById('schedule-id').value === schedId) {
+                resetScheduleForm();
+            }
+            persistAll();
+        };
+
+        window.resetScheduleForm = function() {
+            document.getElementById('schedule-id').value = '';
+            document.getElementById('schedule-date').value = selectedCalendarDate || getTodayLocalISO();
+            const c = CURRENCIES[state.currency] || CURRENCIES.IDR;
+            document.getElementById('schedule-amount').value = Number(toSelectedCurrency(state.routineRateIDR).toFixed(c.decimals));
+            document.getElementById('schedule-title').value = '';
+            document.getElementById('schedule-auto-deduct').checked = true;
+            document.getElementById('schedule-form-title').textContent = 'Rancang Jadwal Penyetoran';
+            renderScheduleMemberChecklist(null);
+        };
+
+        // Klik pada Kalender -> Pilih Tanggal & Siap Potong Otomatis
+        window.selectCalendarDate = function(dateStr) {
+            selectedCalendarDate = dateStr;
+            if (!document.getElementById('schedule-id').value) {
+                document.getElementById('schedule-date').value = dateStr;
+            }
+            renderCalendar();
+            renderSelectedDateDetail();
+        };
+
+        window.changeCalendarMonth = function(delta) {
+            calendarMonth += delta;
+            if (calendarMonth < 0) {
+                calendarMonth = 11;
+                calendarYear--;
+            } else if (calendarMonth > 11) {
+                calendarMonth = 0;
+                calendarYear++;
+            }
+            renderCalendar();
+        };
+
+        window.jumpCalendarToday = function() {
+            const now = new Date();
+            calendarYear = now.getFullYear();
+            calendarMonth = now.getMonth();
+            selectCalendarDate(getTodayLocalISO());
+        };
+
+        // Eksekusi Pemotongan Tabungan Anggota dari Kalender (Klik Tombol / Klik Tanggal)
+        window.executeSingleMemberSchedule = function(schedId, memberId) {
+            const sched = state.depositSchedules.find(s => s.id === schedId);
+            if (!sched) return;
+            const member = state.members.find(m => m.id === memberId);
+            if (!member) return;
+
+            const processed = new Set(sched.processedMemberIds || []);
+            if (processed.has(memberId)) return;
+
+            const amt = Number(sched.amountIDR) || 0;
+            const curSav = Number(member.savingsIDR) || 0;
+
+            if (curSav < amt) {
+                const ok = confirm(
+                    `Saldo tabungan ${member.name} (${formatMoney(curSav)}) kurang dari nominal setoran (${formatMoney(amt)}).\n\nTetap potong tabungan ${member.name} secara otomatis?`
+                );
+                if (!ok) return;
+            }
+
+            adjustMemberSavings(
+                member,
+                -amt,
+                'DEDUCT',
+                `Setoran Kalender: ${sched.title}`,
+                sched.date,
+                sched.id
+            );
+
+            state.transactions.push({
+                id: 'trx_cal_' + sched.id + '_' + member.id,
+                type: 'IN',
+                date: sched.date,
+                memberId: member.id,
+                memberName: member.name,
+                amountIDR: amt,
+                desc: `${sched.title} (Potong Tabungan Kalender)`,
+                source: 'CALENDAR_AUTO',
+                scheduleId: sched.id,
+                status: 'COMPLETED'
+            });
+
+            processed.add(memberId);
+            sched.processedMemberIds = Array.from(processed);
+            persistAll();
+        };
+
+        window.revertSingleMemberSchedule = function(schedId, memberId) {
+            const sched = state.depositSchedules.find(s => s.id === schedId);
+            if (!sched) return;
+            const member = state.members.find(m => m.id === memberId);
+            if (!member) return;
+
+            if (!confirm(`Batalkan pemotongan tabungan ${member.name} untuk "${sched.title}" dan kembalikan dana ke tabungannya?`)) return;
+
+            const amt = Number(sched.amountIDR) || 0;
+            adjustMemberSavings(
+                member,
+                amt,
+                'REFUND',
+                `Batal Setoran Kalender: ${sched.title}`,
+                getTodayLocalISO(),
+                sched.id
+            );
+
+            sched.processedMemberIds = (sched.processedMemberIds || []).filter(id => id !== memberId);
+            state.transactions = state.transactions.filter(t => !(t.scheduleId === schedId && t.memberId === memberId));
+            persistAll();
+        };
+
+        window.executeAllSchedulesOnDate = function(dateStr, confirmInsufficient = true) {
+            const schedules = state.depositSchedules.filter(s => s.date === dateStr);
+            if (schedules.length === 0) return;
+
+            let pendingCount = 0;
+            let insufficientNames = [];
+
+            schedules.forEach(s => {
+                const processed = new Set(s.processedMemberIds || []);
+                (s.memberIds || []).forEach(mbrId => {
+                    if (processed.has(mbrId)) return;
+                    const m = state.members.find(x => x.id === mbrId);
+                    if (!m) return;
+                    pendingCount++;
+                    if ((Number(m.savingsIDR) || 0) < (Number(s.amountIDR) || 0)) {
+                        insufficientNames.push(m.name);
+                    }
+                });
+            });
+
+            if (pendingCount === 0) {
+                alert('Semua anggota pada jadwal tanggal ini sudah terpotong tabungannya.');
+                return;
+            }
+
+            if (confirmInsufficient && insufficientNames.length > 0) {
+                const ok = confirm(
+                    `Beberapa anggota memiliki saldo tabungan di bawah nominal setoran (${insufficientNames.join(', ')}).\n\nTetap jalankan pemotongan otomatis untuk semua ${pendingCount} anggota?`
+                );
+                if (!ok) return;
+            }
+
+            let executed = 0;
+            schedules.forEach(s => {
+                const processed = new Set(s.processedMemberIds || []);
+                const amt = Number(s.amountIDR) || 0;
+                (s.memberIds || []).forEach(mbrId => {
+                    if (processed.has(mbrId)) return;
+                    const m = state.members.find(x => x.id === mbrId);
+                    if (!m) return;
+
+                    adjustMemberSavings(
+                        m,
+                        -amt,
+                        'DEDUCT',
+                        `Setoran Kalender: ${s.title}`,
+                        s.date,
+                        s.id
+                    );
+
+                    state.transactions.push({
+                        id: 'trx_cal_' + s.id + '_' + m.id,
+                        type: 'IN',
+                        date: s.date,
+                        memberId: m.id,
+                        memberName: m.name,
+                        amountIDR: amt,
+                        desc: `${s.title} (Potong Tabungan Kalender)`,
+                        source: 'CALENDAR_AUTO',
+                        scheduleId: s.id,
+                        status: 'COMPLETED'
+                    });
+
+                    processed.add(mbrId);
+                    executed++;
+                });
+                s.processedMemberIds = Array.from(processed);
+            });
+
+            persistAll();
+            alert(`Berhasil memotong tabungan otomatis untuk ${executed} anggota dan mencatat Kas Masuk!`);
+        };
+
+        function renderCalendar() {
+            const titleEl = document.getElementById('calendar-month-title');
+            const gridEl = document.getElementById('calendar-grid');
+            if (!titleEl || !gridEl) return;
+
+            titleEl.textContent = `${MONTH_NAMES_ID[calendarMonth]} ${calendarYear}`;
+            gridEl.innerHTML = '';
+
+            const firstDay = new Date(calendarYear, calendarMonth, 1).getDay();
+            const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+            const todayISO = getTodayLocalISO();
+
+            for (let i = 0; i < firstDay; i++) {
+                gridEl.innerHTML += `<div class="rounded-xl p-1.5 opacity-30 theme-sub border"></div>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const mm = String(calendarMonth + 1).padStart(2, '0');
+                const dd = String(day).padStart(2, '0');
+                const dateStr = `${calendarYear}-${mm}-${dd}`;
+                const dayOfWeek = new Date(calendarYear, calendarMonth, day).getDay();
+                const isThursday = dayOfWeek === 4;
+                const isToday = dateStr === todayISO;
+                const isSelected = dateStr === selectedCalendarDate;
+
+                const daySchedules = state.depositSchedules.filter(s => s.date === dateStr);
+                const dayDirectTrx = state.transactions.filter(t => t.date === dateStr && t.source !== 'CALENDAR_AUTO');
+
+                let totalTargetMembers = 0;
+                let totalProcessedMembers = 0;
+                daySchedules.forEach(s => {
+                    totalTargetMembers += (s.memberIds || []).length;
+                    totalProcessedMembers += (s.processedMemberIds || []).length;
+                });
+
+                let statusBadgeHtml = '';
+                if (daySchedules.length > 0) {
+                    const allDone = totalTargetMembers > 0 && totalProcessedMembers >= totalTargetMembers;
+                    if (allDone) {
+                        statusBadgeHtml = `<div class="mt-1 px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-700 text-[10px] font-bold truncate"><i class="fa-solid fa-check mr-0.5"></i>${totalProcessedMembers}/${totalTargetMembers} Setor</div>`;
+                    } else {
+                        statusBadgeHtml = `<div class="mt-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 text-[10px] font-bold truncate"><i class="fa-solid fa-clock mr-0.5"></i>${totalProcessedMembers}/${totalTargetMembers} Siap</div>`;
+                    }
+                } else if (dayDirectTrx.length > 0) {
+                    statusBadgeHtml = `<div class="mt-1 px-1.5 py-0.5 rounded theme-sub text-[10px] font-semibold truncate">${dayDirectTrx.length} Trx</div>`;
+                }
+
+                const thursdayBadge = isThursday
+                    ? `<span class="w-1.5 h-1.5 rounded-full bg-sky-500 inline-block" title="Malam Kamis"></span>`
+                    : '';
+
+                gridEl.innerHTML += `
+                    <button type="button" onclick="selectCalendarDate('${dateStr}')" class="cal-day-cell text-left rounded-xl p-1.5 sm:p-2 border theme-card hover:opacity-90 flex flex-col justify-between ${isSelected ? 'cal-day-selected' : ''}">
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-xs sm:text-sm font-bold ${isToday ? 'px-1.5 py-0.5 rounded-md theme-btn-primary' : (dayOfWeek === 0 ? 'text-rose-500' : '')}">${day}</span>
+                            ${thursdayBadge}
+                        </div>
+                        <div class="w-full overflow-hidden">
+                            ${statusBadgeHtml}
+                        </div>
+                    </button>
+                `;
+            }
+        }
+
+        function renderSelectedDateDetail() {
+            const labelEl = document.getElementById('selected-date-label');
+            const container = document.getElementById('selected-date-schedules-container');
+            const execAllBtn = document.getElementById('btn-execute-date-all');
+            if (!labelEl || !container) return;
+
+            labelEl.textContent = formatDateReadableID(selectedCalendarDate);
+            const schedules = state.depositSchedules.filter(s => s.date === selectedCalendarDate);
+
+            let hasPending = false;
+            schedules.forEach(s => {
+                const processed = new Set(s.processedMemberIds || []);
+                if ((s.memberIds || []).some(id => !processed.has(id))) {
+                    hasPending = true;
+                }
+            });
+
+            if (execAllBtn) {
+                execAllBtn.classList.toggle('hidden', !hasPending);
+            }
+
+            if (schedules.length === 0) {
+                container.innerHTML = `
+                    <div class="theme-sub border rounded-2xl p-5 text-center space-y-2">
+                        <div class="text-sm font-semibold">Belum ada rancangan penyetoran pada tanggal ini.</div>
+                        <div class="text-xs theme-text-muted">Gunakan form <strong>Rancang Jadwal Penyetoran</strong> di sebelah kiri (tanggal sudah otomatis terisi <strong>${escapeHtml(selectedCalendarDate)}</strong>) untuk menjadwalkan penyetoran dan pemotongan tabungan anggota.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            schedules.forEach(s => {
+                const processedSet = new Set(s.processedMemberIds || []);
+                let memberRowsHtml = '';
+
+                (s.memberIds || []).forEach(mbrId => {
+                    const m = state.members.find(x => x.id === mbrId);
+                    if (!m) return;
+                    const isDone = processedSet.has(mbrId);
+                    const sav = Number(m.savingsIDR) || 0;
+
+                    memberRowsHtml += `
+                        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl theme-card border text-xs">
+                            <div class="min-w-0">
+                                <div class="font-bold truncate">${escapeHtml(m.name)}</div>
+                                <div class="theme-text-muted">Tabungan: <span class="font-bold ${sav >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${formatMoney(sav)}</span></div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${isDone
+                                    ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-700 font-bold border border-emerald-400"><i class="fa-solid fa-check mr-1"></i>Terpotong</span>
+                                       <button type="button" onclick="revertSingleMemberSchedule('${escapeHtml(s.id)}', '${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-lg theme-sub border font-semibold text-rose-600 hover:opacity-80">Batal</button>`
+                                    : `<button type="button" onclick="executeSingleMemberSchedule('${escapeHtml(s.id)}', '${escapeHtml(m.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow-sm"><i class="fa-solid fa-scissors mr-1"></i>Potong Tabungan</button>`
+                                }
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="theme-sub border rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b theme-border pb-2.5">
+                            <div>
+                                <div class="font-bold text-sm">${escapeHtml(s.title)}</div>
+                                <div class="text-xs theme-text-muted">Nominal Setoran: <strong style="color: var(--accent);">${formatMoney(s.amountIDR)}</strong> / anggota</div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="editSchedule('${escapeHtml(s.id)}')" class="px-3 py-1.5 theme-card border rounded-lg text-xs font-semibold" style="color: var(--accent);">Edit</button>
+                                <button type="button" onclick="deleteSchedule('${escapeHtml(s.id)}')" class="px-3 py-1.5 theme-card border rounded-lg text-xs font-semibold text-rose-600">Hapus</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${memberRowsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAllSchedulesList() {
+            const container = document.getElementById('all-schedules-list');
+            if (!container) return;
+
+            if (state.depositSchedules.length === 0) {
+                container.innerHTML = `<div class="py-4 text-center text-xs theme-text-muted">Belum ada rancangan jadwal penyetoran.</div>`;
+                return;
+            }
+
+            const sorted = [...state.depositSchedules].sort((a, b) => b.date.localeCompare(a.date));
+            container.innerHTML = '';
+
+            sorted.forEach(s => {
+                const total = (s.memberIds || []).length;
+                const done = (s.processedMemberIds || []).length;
+                const isAllDone = total > 0 && done >= total;
+
+                container.innerHTML += `
+                    <div class="theme-sub border rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-0.5 min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-sm truncate">${escapeHtml(s.title)}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${isAllDone ? 'bg-emerald-500/15 text-emerald-700 border-emerald-400' : 'bg-amber-500/15 text-amber-700 border-amber-400'}">
+                                    ${done}/${total} Terpotong
+                                </span>
+                            </div>
+                            <div class="text-xs theme-text-muted">
+                                Tanggal: <strong>${escapeHtml(s.date)}</strong> • Setoran: <strong>${formatMoney(s.amountIDR)}</strong>/orang
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="selectCalendarDate('${escapeHtml(s.date)}'); calendarYear=${parseInt(s.date.slice(0,4),10)}; calendarMonth=${parseInt(s.date.slice(5,7),10)-1}; renderCalendar();" class="px-2.5 py-1.5 theme-card border rounded-lg text-xs font-semibold">Lihat</button>
+                            ${!isAllDone ? `<button type="button" onclick="executeAllSchedulesOnDate('${escapeHtml(s.date)}', true)" class="px-2.5 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-semibold">Potong Sekarang</button>` : ''}
+                            <button type="button" onclick="editSchedule('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 theme-card border rounded-lg text-xs font-semibold" style="color: var(--accent);">Edit</button>
+                            <button type="button" onclick="deleteSchedule('${escapeHtml(s.id)}')" class="px-2.5 py-1.5 theme-card border rounded-lg text-xs font-semibold text-rose-600">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // =====================================================================
+        // KALKULATOR & TOMBOL LANGSUNG KE KAS
+        // =====================================================================
         let calcExpr = '';
 
         window.syncCalcFromTyping = function(val) {
@@ -1568,39 +2846,63 @@
             document.getElementById('trans-desc').focus();
         };
 
-        // Render UI
+        // =====================================================================
+        // RENDER UI UTAMA
+        // =====================================================================
         function renderAll() {
             renderStats();
             renderMemberOptions();
             renderMembers();
+            renderSavingsLogs();
             renderTransactions();
+            renderScheduleMemberChecklist();
+            renderCalendar();
+            renderSelectedDateDetail();
+            renderAllSchedulesList();
             updateCalcSplitPreview();
+            updateSavingsPreviewInfo();
         }
 
         function renderStats() {
             let totalIn = 0;
             let totalOut = 0;
             state.transactions.forEach(t => {
+                if (t.status === 'SCHEDULED') return; // Belum jatuh tempo / belum masuk kas
                 if (t.type === 'IN') totalIn += Number(t.amountIDR) || 0;
                 else totalOut += Number(t.amountIDR) || 0;
             });
             const balance = totalIn - totalOut;
+            const totalSavings = state.members.reduce((acc, m) => acc + (Number(m.savingsIDR) || 0), 0);
 
             document.getElementById('stat-total-in').textContent = formatMoney(totalIn);
             document.getElementById('stat-total-out').textContent = formatMoney(totalOut);
             document.getElementById('stat-balance').textContent = formatMoney(balance);
+            document.getElementById('stat-total-savings').textContent = formatMoney(totalSavings);
         }
 
         function renderMemberOptions() {
             const sel = document.getElementById('trans-member-select');
+            const filterSel = document.getElementById('filter-trans-member');
             const current = sel.value;
+            const currentFilter = filterSel ? filterSel.value : 'ALL';
+
             sel.innerHTML = '';
+            if (filterSel) {
+                filterSel.innerHTML = '<option value="ALL">Semua Anggota</option>';
+            }
 
             state.members.forEach(m => {
                 const opt = document.createElement('option');
-                opt.value = m.name;
-                opt.textContent = `${m.name} (${m.status})`;
+                opt.value = m.id;
+                opt.textContent = `${m.name} (Tabungan: ${formatMoney(m.savingsIDR || 0)})`;
                 sel.appendChild(opt);
+
+                if (filterSel) {
+                    const fOpt = document.createElement('option');
+                    fOpt.value = m.name;
+                    fOpt.textContent = m.name;
+                    filterSel.appendChild(fOpt);
+                }
             });
 
             const customOpt = document.createElement('option');
@@ -1616,6 +2918,10 @@
             } else {
                 toggleCustomMemberInput(sel.value);
             }
+
+            if (filterSel && Array.from(filterSel.options).some(o => o.value === currentFilter)) {
+                filterSel.value = currentFilter;
+            }
         }
 
         function renderMembers() {
@@ -1628,18 +2934,23 @@
             mobileList.innerHTML = '';
 
             if (state.members.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="py-6 text-center theme-text-muted">Belum ada data anggota</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center theme-text-muted">Belum ada data anggota</td></tr>`;
                 mobileList.innerHTML = `<div class="py-6 text-center text-sm theme-text-muted">Belum ada data anggota</div>`;
                 return;
             }
 
             state.members.forEach(m => {
+                const sav = Number(m.savingsIDR) || 0;
+                const savColor = sav > 0 ? 'text-emerald-600' : (sav < 0 ? 'text-rose-600' : 'theme-text-muted');
+
                 tbody.innerHTML += `
                     <tr>
                         <td class="py-3 px-4 font-semibold">${escapeHtml(m.name)}</td>
                         <td class="py-3 px-4 theme-text-muted">${escapeHtml(m.phone || '-')}</td>
                         <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold theme-sub border">${escapeHtml(m.status)}</span></td>
-                        <td class="py-3 px-4 text-center space-x-2">
+                        <td class="py-3 px-4 text-right font-bold ${savColor} whitespace-nowrap">${formatMoney(sav)}</td>
+                        <td class="py-3 px-4 text-center space-x-2 whitespace-nowrap">
+                            <button type="button" onclick="openTopupModal('${escapeHtml(m.id)}')" class="text-xs font-semibold text-emerald-600 hover:underline">+ Top-Up</button>
                             <button type="button" onclick="editMember('${escapeHtml(m.id)}')" class="text-xs font-semibold hover:underline" style="color: var(--accent);">Edit</button>
                             <button type="button" onclick="deleteMember('${escapeHtml(m.id)}')" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
                         </td>
@@ -1647,14 +2958,58 @@
                 `;
 
                 mobileList.innerHTML += `
-                    <div class="theme-sub border rounded-2xl p-4 flex items-center justify-between gap-3">
-                        <div>
-                            <div class="font-bold text-sm">${escapeHtml(m.name)}</div>
-                            <div class="text-xs theme-text-muted">${escapeHtml(m.phone || '-')} • ${escapeHtml(m.status)}</div>
+                    <div class="theme-sub border rounded-2xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-sm">${escapeHtml(m.name)}</div>
+                                <div class="text-xs theme-text-muted">${escapeHtml(m.phone || '-')} • ${escapeHtml(m.status)}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[10px] uppercase theme-text-muted font-semibold">Tabungan</div>
+                                <div class="font-bold text-sm ${savColor}">${formatMoney(sav)}</div>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="editMember('${escapeHtml(m.id)}')" class="p-2 theme-card border rounded-lg text-xs font-semibold" style="color: var(--accent);"><i class="fa-solid fa-pen"></i></button>
-                            <button type="button" onclick="deleteMember('${escapeHtml(m.id)}')" class="p-2 theme-card border rounded-lg text-xs font-semibold text-rose-600"><i class="fa-solid fa-trash"></i></button>
+                        <div class="flex justify-end gap-2 pt-2 border-t theme-border text-xs font-semibold">
+                            <button type="button" onclick="openTopupModal('${escapeHtml(m.id)}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg">+ Top-Up</button>
+                            <button type="button" onclick="editMember('${escapeHtml(m.id)}')" class="px-2.5 py-1 theme-card border rounded-lg" style="color: var(--accent);">Edit</button>
+                            <button type="button" onclick="deleteMember('${escapeHtml(m.id)}')" class="px-2.5 py-1 theme-card border rounded-lg text-rose-600">Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderSavingsLogs() {
+            const container = document.getElementById('savings-logs-list');
+            if (!container) return;
+
+            if (state.savingsLogs.length === 0) {
+                container.innerHTML = `<div class="py-4 text-center text-xs theme-text-muted">Belum ada mutasi tabungan anggota.</div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            state.savingsLogs.slice(0, 50).forEach(log => {
+                const isDeduct = log.type === 'DEDUCT';
+                const badge = isDeduct
+                    ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-700 border border-rose-400">Potong Setor</span>'
+                    : (log.type === 'REFUND'
+                        ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-700 border border-sky-400">Pengembalian</span>'
+                        : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-400">Top-Up</span>');
+
+                container.innerHTML += `
+                    <div class="theme-sub border rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold truncate">${escapeHtml(log.memberName)}</span>
+                                ${badge}
+                                <span class="theme-text-muted text-[11px]">${escapeHtml(log.date)}</span>
+                            </div>
+                            <div class="theme-text-muted truncate mt-0.5">${escapeHtml(log.note)}</div>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <span class="font-bold ${isDeduct ? 'text-rose-600' : 'text-emerald-600'}">${isDeduct ? '-' : '+'}${formatMoney(log.amountIDR)}</span>
+                            <button type="button" onclick="deleteSavingsLog('${escapeHtml(log.id)}')" class="text-rose-600 hover:underline font-semibold" title="Hapus mutasi">Hapus</button>
                         </div>
                     </div>
                 `;
@@ -1662,10 +3017,26 @@
         }
 
         function renderTransactions() {
-            const filter = document.getElementById('filter-trans-type').value;
+            const filterType = document.getElementById('filter-trans-type').value;
+            const filterMember = document.getElementById('filter-trans-member').value;
+            const searchQuery = (document.getElementById('filter-trans-search').value || '').trim().toLowerCase();
+
             const list = state.transactions
-                .filter(t => filter === 'ALL' || t.type === filter)
+                .filter(t => {
+                    if (filterType === 'IN' && !(t.type === 'IN' && t.status !== 'SCHEDULED')) return false;
+                    if (filterType === 'OUT' && t.type !== 'OUT') return false;
+                    if (filterType === 'SAVINGS' && !(t.source === 'SAVINGS_DEDUCT' || t.source === 'CALENDAR_AUTO')) return false;
+                    if (filterType === 'SCHEDULED' && t.status !== 'SCHEDULED') return false;
+                    if (filterMember !== 'ALL' && t.memberName !== filterMember) return false;
+                    if (searchQuery) {
+                        const hay = `${t.memberName} ${t.desc} ${t.date}`.toLowerCase();
+                        if (!hay.includes(searchQuery)) return false;
+                    }
+                    return true;
+                })
                 .sort((a, b) => (new Date(b.date).getTime() || 0) - (new Date(a.date).getTime() || 0));
+
+            document.getElementById('trans-count-badge').textContent = list.length;
 
             const tbody = document.getElementById('transactions-table-body');
             const mobileList = document.getElementById('transactions-mobile-list');
@@ -1673,26 +3044,44 @@
             mobileList.innerHTML = '';
 
             if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center theme-text-muted">Belum ada catatan transaksi</td></tr>`;
-                mobileList.innerHTML = `<div class="py-6 text-center text-sm theme-text-muted">Belum ada catatan transaksi</div>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center theme-text-muted">Belum ada catatan transaksi yang sesuai</td></tr>`;
+                mobileList.innerHTML = `<div class="py-6 text-center text-sm theme-text-muted">Belum ada catatan transaksi yang sesuai</div>`;
                 return;
             }
 
             list.forEach(t => {
                 const isIN = t.type === 'IN';
-                const badgeClass = isIN
-                    ? 'bg-emerald-500/15 text-emerald-700 border-emerald-400'
-                    : 'bg-rose-500/15 text-rose-700 border-rose-400';
-                const amountColor = isIN ? 'text-emerald-600' : 'text-rose-600';
+                const isScheduled = t.status === 'SCHEDULED';
+                const isFromSavings = t.source === 'SAVINGS_DEDUCT' || t.source === 'CALENDAR_AUTO';
+
+                const badgeClass = isScheduled
+                    ? 'bg-amber-500/15 text-amber-700 border-amber-400'
+                    : (isIN
+                        ? 'bg-emerald-500/15 text-emerald-700 border-emerald-400'
+                        : 'bg-rose-500/15 text-rose-700 border-rose-400');
+
+                const statusLabel = isScheduled
+                    ? 'Terjadwal'
+                    : (isIN ? 'Kas Masuk' : 'Kas Keluar');
+
+                const sourceTag = isFromSavings
+                    ? `<span class="inline-block mt-0.5 px-1.5 py-0.2 rounded text-[10px] font-semibold theme-sub border">Potong Tabungan</span>`
+                    : '';
+
+                const amountColor = isScheduled ? 'text-amber-600' : (isIN ? 'text-emerald-600' : 'text-rose-600');
 
                 tbody.innerHTML += `
                     <tr>
                         <td class="py-3 px-3 text-xs theme-text-muted whitespace-nowrap">${escapeHtml(t.date)}</td>
-                        <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">${isIN ? 'Kas Masuk' : 'Kas Keluar'}</span></td>
+                        <td class="py-3 px-3">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">${statusLabel}</span>
+                            <div>${sourceTag}</div>
+                        </td>
                         <td class="py-3 px-3 font-semibold">${escapeHtml(t.memberName)}</td>
                         <td class="py-3 px-3 theme-text-muted">${escapeHtml(t.desc)}</td>
                         <td class="py-3 px-3 text-right font-bold ${amountColor} whitespace-nowrap">${isIN ? '+' : '-'}${formatMoney(t.amountIDR)}</td>
                         <td class="py-3 px-3 text-center space-x-2 whitespace-nowrap">
+                            ${isScheduled ? `<button type="button" onclick="executeScheduledTransactionNow('${escapeHtml(t.id)}')" class="text-xs font-bold text-emerald-600 hover:underline">Potong</button>` : ''}
                             <button type="button" onclick="editTransaction('${escapeHtml(t.id)}')" class="text-xs font-semibold hover:underline" style="color: var(--accent);">Edit</button>
                             <button type="button" onclick="deleteTransaction('${escapeHtml(t.id)}')" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
                         </td>
@@ -1701,8 +3090,11 @@
 
                 mobileList.innerHTML += `
                     <div class="theme-sub border rounded-2xl p-4 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">${isIN ? 'Kas Masuk' : 'Kas Keluar'}</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">${statusLabel}</span>
+                                ${sourceTag}
+                            </div>
                             <span class="text-xs theme-text-muted">${escapeHtml(t.date)}</span>
                         </div>
                         <div class="flex items-center justify-between gap-2">
@@ -1713,6 +3105,7 @@
                             <div class="font-bold text-sm ${amountColor} shrink-0">${isIN ? '+' : '-'}${formatMoney(t.amountIDR)}</div>
                         </div>
                         <div class="flex justify-end gap-3 pt-1 border-t theme-border text-xs font-semibold">
+                            ${isScheduled ? `<button type="button" onclick="executeScheduledTransactionNow('${escapeHtml(t.id)}')" class="text-emerald-600 font-bold">Potong Sekarang</button>` : ''}
                             <button type="button" onclick="editTransaction('${escapeHtml(t.id)}')" style="color: var(--accent);">Edit</button>
                             <button type="button" onclick="deleteTransaction('${escapeHtml(t.id)}')" class="text-rose-600">Hapus</button>
                         </div>
@@ -1721,7 +3114,9 @@
             });
         }
 
-        // Laporan PDF Bertabel Lengkap & Upload Otomatis ke Google Drive
+        // =====================================================================
+        // LAPORAN PDF BERTABEL LENGKAP & UPLOAD OTOMATIS KE GOOGLE DRIVE
+        // =====================================================================
         window.generateAndArchivePDF = async function() {
             if (!window.jspdf || !window.jspdf.jsPDF) {
                 alert('Library PDF sedang dimuat, silakan coba beberapa detik lagi.');
@@ -1730,7 +3125,9 @@
             const { jsPDF } = window.jspdf;
             const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
-            const sorted = [...state.transactions].sort((a, b) => (new Date(a.date).getTime() || 0) - (new Date(b.date).getTime() || 0));
+            const sorted = [...state.transactions]
+                .filter(t => t.status !== 'SCHEDULED')
+                .sort((a, b) => (new Date(a.date).getTime() || 0) - (new Date(b.date).getTime() || 0));
             const kasMasukList = sorted.filter(t => t.type === 'IN');
             const kasKeluarList = sorted.filter(t => t.type === 'OUT');
 
@@ -1886,7 +3283,42 @@
                 }
             });
 
-            // Tabel 4
+            // Tabel 4: Saldo Tabungan Anggota
+            nextY = doc.lastAutoTable.finalY + 10;
+            if (nextY > 255) {
+                doc.addPage();
+                nextY = 20;
+            }
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10.5);
+            doc.setTextColor(180, 83, 9);
+            doc.text('4. Rekapitulasi Saldo Tabungan Anggota', 14, nextY);
+
+            const totalSavIDR = state.members.reduce((acc, m) => acc + (Number(m.savingsIDR) || 0), 0);
+            const savRows = state.members.map((m, idx) => [
+                idx + 1,
+                m.name,
+                m.status,
+                formatMoney(m.savingsIDR || 0)
+            ]);
+            savRows.push(['', '', 'TOTAL SALDO TABUNGAN ANGGOTA', formatMoney(totalSavIDR)]);
+
+            doc.autoTable({
+                startY: nextY + 3,
+                head: [['No', 'Nama Anggota', 'Status', 'Sisa Saldo Tabungan']],
+                body: savRows,
+                theme: 'striped',
+                headStyles: { fillColor: [180, 83, 9], textColor: 255, fontSize: 8 },
+                bodyStyles: { fontSize: 8 },
+                columnStyles: {
+                    0: { cellWidth: 12, halign: 'center' },
+                    1: { cellWidth: 74, fontStyle: 'bold' },
+                    2: { cellWidth: 46 },
+                    3: { cellWidth: 50, halign: 'right', fontStyle: 'bold' }
+                }
+            });
+
+            // Tabel 5: Rekapitulasi Saldo Akhir
             nextY = doc.lastAutoTable.finalY + 10;
             if (nextY > 255) {
                 doc.addPage();
@@ -1895,7 +3327,7 @@
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(10.5);
             doc.setTextColor(15, 23, 42);
-            doc.text('4. Rekapitulasi Perhitungan Saldo Akhir', 14, nextY);
+            doc.text('5. Rekapitulasi Perhitungan Saldo Akhir Kas', 14, nextY);
 
             doc.autoTable({
                 startY: nextY + 3,
