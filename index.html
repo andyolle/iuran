@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="royal-emerald">
+<html lang="id" data-theme="mint-emerald">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,87 +11,37 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Google Fonts: 10 Koleksi Font Profesional -->
+    <!-- Google Fonts: 10 Pilihan Tipografi Profesional -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Google Identity Services (OAuth 2.0) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
-    <!-- jsPDF & AutoTable untuk Ekspor Laporan Tabel Profesional PDF -->
+    <!-- jsPDF & jsPDF-AutoTable untuk Ekspor Laporan Tabel Profesional PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 
     <style>
         /* =====================================================================
-           7 TEMA ELEGAN BERBASIS CSS VARIABLES
+           7 TEMA WARNA ELEGAN BERBASIS CSS VARIABLES
            ===================================================================== */
-        :root, [data-theme="royal-emerald"] {
-            --bg-app: #f4f7f5;
+        :root, [data-theme="mint-emerald"] {
+            --bg-app: #f3f8f6;
             --bg-card: #ffffff;
-            --bg-subtle: #eaf1ed;
-            --text-main: #0f291e;
-            --text-muted: #526e61;
-            --border-color: #d5e2db;
-            --accent: #065f46;
+            --bg-subtle: #e7f2ee;
+            --text-main: #0e2a21;
+            --text-muted: #506f65;
+            --border-color: #d1e3dc;
+            --accent: #059669;
             --accent-hover: #047857;
             --accent-soft: #d1fae5;
-            --accent-text: #064e3b;
-            --gold: #b45309;
-            --gold-soft: #fef3c7;
+            --accent-text: #065f46;
             --header-bg: rgba(255, 255, 255, 0.92);
         }
 
-        [data-theme="midnight-navy"] {
-            --bg-app: #0b1324;
-            --bg-card: #131e36;
-            --bg-subtle: #1c2a4a;
-            --text-main: #f3efe6;
-            --text-muted: #a6b2c9;
-            --border-color: #27385c;
-            --accent: #d4af37;
-            --accent-hover: #e2be47;
-            --accent-soft: rgba(212, 175, 55, 0.16);
-            --accent-text: #f6e092;
-            --gold: #e5c158;
-            --gold-soft: rgba(212, 175, 55, 0.15);
-            --header-bg: rgba(19, 30, 54, 0.92);
-        }
-
-        [data-theme="pearl-ivory"] {
-            --bg-app: #faf7f5;
-            --bg-card: #ffffff;
-            --bg-subtle: #f3ebe7;
-            --text-main: #3b2826;
-            --text-muted: #7a625f;
-            --border-color: #e8dad5;
-            --accent: #b76e79;
-            --accent-hover: #a25964;
-            --accent-soft: #fbe8eb;
-            --accent-text: #8c4550;
-            --gold: #9a5b65;
-            --gold-soft: #f9e4e8;
-            --header-bg: rgba(255, 255, 255, 0.92);
-        }
-
-        [data-theme="obsidian-slate"] {
-            --bg-app: #0f172a;
-            --bg-card: #1e293b;
-            --bg-subtle: #283548;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-            --accent: #38bdf8;
-            --accent-hover: #0ea5e9;
-            --accent-soft: rgba(56, 189, 248, 0.16);
-            --accent-text: #7dd3fc;
-            --gold: #cbd5e1;
-            --gold-soft: rgba(203, 213, 225, 0.14);
-            --header-bg: rgba(30, 41, 59, 0.92);
-        }
-
-        [data-theme="sky-serenity"] {
+        [data-theme="sky-cerah"] {
             --bg-app: #f0f7ff;
             --bg-card: #ffffff;
             --bg-subtle: #e0f0fe;
@@ -102,41 +52,77 @@
             --accent-hover: #0369a1;
             --accent-soft: #e0f2fe;
             --accent-text: #075985;
-            --gold: #0369a1;
-            --gold-soft: #e0f2fe;
             --header-bg: rgba(255, 255, 255, 0.92);
         }
 
-        [data-theme="warm-sand"] {
-            --bg-app: #f7f3ed;
+        [data-theme="putih-bersih"] {
+            --bg-app: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --accent: #1e293b;
+            --accent-hover: #0f172a;
+            --accent-soft: #e2e8f0;
+            --accent-text: #1e293b;
+            --header-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        [data-theme="warm-cream"] {
+            --bg-app: #faf6f0;
             --bg-card: #fffdf9;
-            --bg-subtle: #ede4d7;
-            --text-main: #3c2a1e;
-            --text-muted: #786151;
-            --border-color: #dfd2c0;
-            --accent: #7c4a2d;
-            --accent-hover: #633920;
-            --accent-soft: #f2e4d8;
-            --accent-text: #5c331b;
-            --gold: #9c663b;
-            --gold-soft: #f5e6d8;
+            --bg-subtle: #f2e9dc;
+            --text-main: #3b2a1e;
+            --text-muted: #78604e;
+            --border-color: #e4d6c3;
+            --accent: #b45309;
+            --accent-hover: #92400e;
+            --accent-soft: #fef3c7;
+            --accent-text: #78350f;
             --header-bg: rgba(255, 253, 249, 0.92);
         }
 
-        [data-theme="royal-amethyst"] {
-            --bg-app: #f6f4fa;
+        [data-theme="soft-lavender"] {
+            --bg-app: #f7f4fc;
             --bg-card: #ffffff;
-            --bg-subtle: #ece7f6;
-            --text-main: #281c3d;
-            --text-muted: #65577d;
-            --border-color: #dcd3ec;
-            --accent: #6d28d9;
-            --accent-hover: #5b21b6;
+            --bg-subtle: #ede7f8;
+            --text-main: #291c3e;
+            --text-muted: #675880;
+            --border-color: #ddd3ef;
+            --accent: #7c3aed;
+            --accent-hover: #6d28d9;
             --accent-soft: #ede9fe;
             --accent-text: #5b21b6;
-            --gold: #7c3aed;
-            --gold-soft: #f3e8ff;
             --header-bg: rgba(255, 255, 255, 0.92);
+        }
+
+        [data-theme="silver-metalik"] {
+            --bg-app: #eef1f5;
+            --bg-card: #ffffff;
+            --bg-subtle: #e2e6ec;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #cbd2dc;
+            --accent: #475569;
+            --accent-hover: #334155;
+            --accent-soft: #e2e8f0;
+            --accent-text: #1e293b;
+            --header-bg: rgba(255, 255, 255, 0.92);
+        }
+
+        [data-theme="charcoal-gold"] {
+            --bg-app: #12151c;
+            --bg-card: #1b202b;
+            --bg-subtle: #252c3b;
+            --text-main: #f5f2eb;
+            --text-muted: #a1a9b8;
+            --border-color: #323b4f;
+            --accent: #eab308;
+            --accent-hover: #facc15;
+            --accent-soft: rgba(234, 179, 8, 0.16);
+            --accent-text: #fde047;
+            --header-bg: rgba(27, 32, 43, 0.92);
         }
 
         :root {
@@ -179,9 +165,8 @@
             background-color: var(--accent);
             color: #ffffff;
         }
-        [data-theme="midnight-navy"] .btn-accent,
-        [data-theme="obsidian-slate"] .btn-accent {
-            color: #0b1324;
+        [data-theme="charcoal-gold"] .btn-accent {
+            color: #12151c;
         }
         .btn-accent:hover {
             background-color: var(--accent-hover);
@@ -212,7 +197,7 @@
         }
 
         .font-mono-num {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Roboto Mono', monospace;
             font-variant-numeric: tabular-nums;
         }
 
@@ -240,12 +225,12 @@
 <body class="min-h-screen flex flex-col pb-24 md:pb-8">
 
     <!-- Toast Container -->
-    <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <div id="toast-container" class="fixed top-4 right-4 z-[130] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- =================================================================== -->
     <!-- MODAL LOGIN GOOGLE OAUTH 2.0 PERMANEN / MODE LOKAL (NON-BLOCKING)   -->
     <!-- =================================================================== -->
-    <div id="login-modal" class="fixed inset-0 z-[100] hidden bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div id="login-modal" class="fixed inset-0 z-[110] hidden bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
         <div class="theme-card border rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6 my-auto animate-fade-slide">
             <div class="text-center space-y-2">
                 <div class="w-16 h-16 rounded-2xl btn-accent mx-auto flex items-center justify-center text-2xl shadow-lg">
@@ -253,22 +238,22 @@
                 </div>
                 <h2 id="login-brand-title" class="text-xl font-extrabold tracking-tight">Malam Kamis Iuran</h2>
                 <p class="text-xs theme-muted leading-relaxed">
-                    Sistem Manajemen Keuangan, Tabungan Anggota & Penyetoran Otomatis dengan Sinkronisasi Google Drive Permanen.
+                    Manajemen Keuangan, Tabungan Anggota & Penyetoran Otomatis dengan Sinkronisasi Google Drive Permanen.
                 </p>
             </div>
 
-            <div class="theme-subtle border rounded-2xl p-4 space-y-2.5 text-xs">
+            <div class="theme-subtle border rounded-2xl p-4 space-y-2 text-xs">
                 <div class="flex items-center justify-between">
                     <span class="font-bold flex items-center gap-1.5">
-                        <i class="fa-solid fa-shield-halved text-emerald-500"></i> OAuth Client ID Permanen
+                        <i class="fa-solid fa-shield-halved text-emerald-500"></i> Google OAuth 2.0 Permanen
                     </span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600">Tertanam</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600">Aktif</span>
                 </div>
                 <p class="font-mono-num text-[10px] theme-muted break-all">
                     870684493071-lil664fk9p6vbm7vicfvnfa5e10mvc47.apps.googleusercontent.com
                 </p>
                 <label class="flex items-center gap-2 pt-1 cursor-pointer select-none">
-                    <input type="checkbox" id="login-autologin-checkbox" checked class="rounded accent-emerald-600 w-4 h-4">
+                    <input type="checkbox" id="login-autologin-checkbox" checked class="rounded w-4 h-4 accent-emerald-600">
                     <span class="font-semibold">Aktifkan Login Otomatis (Auto-Login) saat dibuka kembali</span>
                 </label>
             </div>
@@ -276,17 +261,17 @@
             <div class="space-y-3">
                 <button type="button" onclick="triggerGoogleOAuthLogin(false)" class="w-full py-3.5 px-4 rounded-2xl btn-accent font-bold text-sm shadow-lg transition flex items-center justify-center gap-3">
                     <i class="fa-brands fa-google text-base"></i>
-                    <span>Masuk dengan Google OAuth Permanen</span>
+                    <span>Masuk & Sinkron Google Drive</span>
                 </button>
 
                 <button type="button" onclick="enterOfflineLocalMode()" class="w-full py-3 px-4 rounded-2xl theme-subtle border font-semibold text-xs sm:text-sm hover:opacity-90 transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-laptop-file"></i>
-                    <span>Lanjutkan dalam Mode Lokal (Offline)</span>
+                    <span>Lanjutkan Tanpa Drive (Mode Lokal)</span>
                 </button>
             </div>
 
             <p class="text-[11px] text-center theme-muted">
-                Database disinkronkan secara aman ke file <code class="font-mono-num">malam_kamis_iuran_db.json</code> di Google Drive Anda.
+                Database disinkronkan otomatis ke file <code class="font-mono-num">malam_kamis_iuran_db.json</code> & arsip PDF di Google Drive Anda.
             </p>
         </div>
     </div>
@@ -320,7 +305,7 @@
                     <i class="fa-solid fa-money-bill-transfer"></i> Input & Riwayat
                 </button>
                 <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-desktop px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-calendar-check"></i> Kalender & Setor
+                    <i class="fa-solid fa-calendar-check"></i> Kalender Penyetoran
                 </button>
                 <button onclick="switchTab('members')" data-tab="members" class="nav-desktop px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
                     <i class="fa-solid fa-users"></i> Anggota & Tabungan
@@ -329,22 +314,18 @@
                     <i class="fa-solid fa-calculator"></i> Kalkulator
                 </button>
                 <button onclick="switchTab('settings')" data-tab="settings" class="nav-desktop px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-sliders"></i> Tema & Cloud
+                    <i class="fa-solid fa-sliders"></i> Pengaturan & Cloud
                 </button>
             </nav>
 
-            <!-- Quick Header Controls: Theme Selector, OAuth Sync & Account -->
+            <!-- Quick Header Controls: Reset Data Jadi Nol, Sync Cloud & Account -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <!-- Quick Theme Dropdown -->
-                <select id="quick-theme-select" onchange="changeTheme(this.value)" title="Pilih Tema Elegan" class="hidden sm:block px-2.5 py-1.5 rounded-xl theme-input border text-xs font-semibold cursor-pointer">
-                    <option value="royal-emerald">Royal Emerald & Gold</option>
-                    <option value="midnight-navy">Midnight Navy & Champagne</option>
-                    <option value="pearl-ivory">Pearl Ivory & Rose Gold</option>
-                    <option value="obsidian-slate">Obsidian Slate & Platinum</option>
-                    <option value="sky-serenity">Sky Serenity</option>
-                    <option value="warm-sand">Warm Sand & Espresso</option>
-                    <option value="royal-amethyst">Royal Amethyst & Silver</option>
-                </select>
+                <!-- Tombol Utama Reset Data Jadi Nol di Header -->
+                <button onclick="openResetZeroModal()" title="Reset Data Jadi Nol" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span class="hidden sm:inline">Reset Data Jadi Nol</span>
+                    <span class="sm:hidden">Reset 0</span>
+                </button>
 
                 <!-- Sync Cloud Button -->
                 <button onclick="syncToGoogleDrive(false)" id="btn-header-sync" title="Sinkronkan ke Google Drive" class="w-9 h-9 rounded-xl theme-subtle border flex items-center justify-center hover:opacity-80 transition">
@@ -352,9 +333,9 @@
                 </button>
 
                 <!-- User / Login Pill -->
-                <button onclick="openLoginOrAccountModal()" id="btn-user-pill" class="px-2.5 sm:px-3 py-1.5 rounded-xl theme-subtle border text-xs font-bold flex items-center gap-2 hover:opacity-90 transition">
+                <button onclick="openLoginOrAccountModal()" id="btn-user-pill" class="px-2.5 sm:px-3 py-1.5 rounded-xl theme-subtle border text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
                     <i class="fa-brands fa-google text-accent-dynamic"></i>
-                    <span id="header-user-label" class="max-w-[90px] sm:max-w-[130px] truncate">OAuth</span>
+                    <span id="header-user-label" class="max-w-[80px] sm:max-w-[120px] truncate">OAuth</span>
                 </button>
             </div>
         </div>
@@ -369,7 +350,7 @@
         <!-- TAB 1: DASHBOARD                                                -->
         <!-- =============================================================== -->
         <section id="tab-dashboard" class="tab-view space-y-6 animate-fade-slide">
-            <!-- KPI Cards -->
+            <!-- KPI Cards: Kas Terkumpul, Total Tabungan, Kas Masuk & Keluar, Saldo Akhir -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <!-- Kas Terkumpul -->
                 <div class="theme-card border rounded-2xl p-5 shadow-sm">
@@ -382,9 +363,10 @@
                             <i class="fa-solid fa-vault text-lg"></i>
                         </div>
                     </div>
-                    <p class="text-xs theme-muted mt-3 flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-check text-emerald-500"></i> Sumber utama penyetoran
-                    </p>
+                    <div class="text-[11px] theme-muted mt-3 flex items-center justify-between">
+                        <span>Masuk: <strong id="kpi-total-in" class="text-emerald-600 font-mono-num">Rp 0</strong></span>
+                        <span>Keluar/Setor: <strong id="kpi-total-out" class="text-rose-600 font-mono-num">Rp 0</strong></span>
+                    </div>
                 </div>
 
                 <!-- Total Tabungan Anggota -->
@@ -401,7 +383,7 @@
                     <p class="text-xs theme-muted mt-3">Cadangan otomatis jika kas kurang</p>
                 </div>
 
-                <!-- Target Setoran -->
+                <!-- Target Setoran & Saldo Akhir -->
                 <div class="theme-card border rounded-2xl p-5 shadow-sm">
                     <div class="flex items-start justify-between">
                         <div>
@@ -438,7 +420,7 @@
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold badge-accent">
-                                Jadwal Rutin: <span id="dash-routine-label">Kamis</span>
+                                Jadwal Rutin: Malam Kamis
                             </span>
                             <span class="text-xs theme-muted">
                                 Jadwal Terdekat: <strong id="dash-next-schedule-date">-</strong>
@@ -450,12 +432,15 @@
                         </p>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                        <button onclick="openInputPaymentTab('KAS_MASUK')" class="px-4 py-2.5 rounded-xl theme-subtle border text-xs sm:text-sm font-bold hover:opacity-90 transition flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button onclick="openInputPaymentTab('KAS_MASUK')" class="px-3.5 py-2.5 rounded-xl theme-subtle border text-xs font-bold hover:opacity-90 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-hand-holding-dollar text-accent-dynamic"></i> Input Kas Masuk
                         </button>
-                        <button onclick="openSettlementModal()" class="px-5 py-2.5 rounded-xl btn-accent text-xs sm:text-sm font-bold shadow-md transition flex items-center gap-2">
+                        <button onclick="openSettlementModal()" class="px-4 py-2.5 rounded-xl btn-accent text-xs font-bold shadow-md transition flex items-center gap-1.5">
                             <i class="fa-solid fa-paper-plane"></i> Proses Penyetoran
+                        </button>
+                        <button onclick="openResetZeroModal()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 border border-rose-500/25 text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Data Jadi Nol
                         </button>
                     </div>
                 </div>
@@ -478,7 +463,7 @@
                     <div class="flex items-center justify-between border-b theme-border pb-3">
                         <h3 class="font-extrabold text-base">Mutasi Keuangan Terbaru</h3>
                         <button onclick="exportProfessionalPDF()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-file-pdf"></i> Export PDF
+                            <i class="fa-solid fa-file-pdf"></i> Unduh & Arsip PDF
                         </button>
                     </div>
                     <div id="dash-recent-tx-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
@@ -490,14 +475,14 @@
         <!-- TAB 2: INPUT PEMBAYARAN (MANUAL VS KALKULATOR) & RIWAYAT CRUD   -->
         <!-- =============================================================== -->
         <section id="tab-input" class="tab-view hidden space-y-6 animate-fade-slide">
-            <!-- Form Input Pembayaran dengan Tombol Pengatur Nominal (Manual vs Kalkulator) -->
+            <!-- Form Input Pembayaran -->
             <div class="theme-card border rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b theme-border pb-3">
                     <div>
                         <h2 id="form-tx-heading" class="text-lg font-extrabold flex items-center gap-2">
                             <i class="fa-solid fa-money-bill-transfer text-accent-dynamic"></i> Penginputan Pembayaran Kas & Transaksi
                         </h2>
-                        <p class="text-xs theme-muted">Pilih metode pengisian nominal melalui tombol <strong>Input Manual</strong> atau <strong>Dari Kalkulator</strong>.</p>
+                        <p class="text-xs theme-muted">Atur nominal pembayaran menggunakan mode <strong>Manual</strong> atau tombol <strong>Otomatis dari Kalkulator</strong>.</p>
                     </div>
                     <button type="button" id="btn-cancel-edit-tx" onclick="resetTxForm()" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-bold">
                         <i class="fa-solid fa-xmark mr-1"></i> Batal Edit
@@ -533,16 +518,16 @@
                         </div>
                     </div>
 
-                    <!-- PENGATUR MODE NOMINAL: TOMBOL [INPUT MANUAL] VS [DARI KALKULATOR] -->
+                    <!-- PENGATUR MODE NOMINAL: MANUAL VS OTOMATIS DARI KALKULATOR -->
                     <div class="theme-subtle border rounded-2xl p-4 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs font-extrabold uppercase tracking-wider">Pengatur Nominal Pembayaran</span>
                             <div class="inline-flex rounded-xl p-1 theme-card border">
                                 <button type="button" id="btn-mode-manual" onclick="setNominalMode('MANUAL')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 btn-accent">
-                                    <i class="fa-solid fa-keyboard"></i> Input Manual
+                                    <i class="fa-solid fa-keyboard"></i> Manual
                                 </button>
                                 <button type="button" id="btn-mode-calc" onclick="setNominalMode('CALCULATOR')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 theme-muted">
-                                    <i class="fa-solid fa-calculator"></i> Dari Kalkulator
+                                    <i class="fa-solid fa-calculator"></i> Otomatis dari Kalkulator
                                 </button>
                             </div>
                         </div>
@@ -553,7 +538,7 @@
                                 <input type="number" id="tx-form-amount" min="1" step="any" required placeholder="0" class="w-full px-4 py-3 rounded-xl theme-card border text-lg font-extrabold font-mono-num focus:outline-none">
                             </div>
 
-                            <!-- Kontrol Mode Manual: Preset Cepat -->
+                            <!-- Panel Mode Manual -->
                             <div id="panel-nominal-manual" class="md:col-span-6 space-y-1.5">
                                 <span class="block text-[11px] font-semibold theme-muted">Tombol Cepat Nominal Manual:</span>
                                 <div class="flex flex-wrap gap-1.5">
@@ -565,7 +550,7 @@
                                 </div>
                             </div>
 
-                            <!-- Kontrol Mode Dari Kalkulator -->
+                            <!-- Panel Mode Otomatis dari Kalkulator -->
                             <div id="panel-nominal-calc" class="hidden md:col-span-6 space-y-1.5">
                                 <div class="flex items-center justify-between text-[11px]">
                                     <span class="font-semibold theme-muted">Hasil Kalkulator Aktif:</span>
@@ -589,7 +574,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                         <div class="sm:col-span-8">
                             <label class="block text-xs font-bold theme-muted mb-1">Keterangan Pembayaran</label>
-                            <input type="text" id="tx-form-note" required placeholder="Contoh: Iuran Kas Malam Kamis Periode #2" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm">
+                            <input type="text" id="tx-form-note" required placeholder="Contoh: Iuran Kas Malam Kamis Periode #1" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm">
                         </div>
                         <div class="sm:col-span-4">
                             <button type="submit" id="btn-submit-tx" class="w-full py-2.5 px-4 rounded-xl btn-accent font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
@@ -600,19 +585,19 @@
                 </form>
             </div>
 
-            <!-- Tabel Riwayat Lengkap + Filter + Export PDF -->
+            <!-- Tabel Riwayat Lengkap + Filter + Unduh & Arsip PDF -->
             <div class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b theme-border pb-4">
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold">Riwayat Transaksi & Penyetoran Lengkap</h3>
-                        <p class="text-xs theme-muted">Mendukung pencarian, filter kategori, edit, hapus otomatis menyesuaikan saldo, serta ekspor PDF tabel profesional.</p>
+                        <p class="text-xs theme-muted">Pencarian, filter kategori/anggota, edit, hapus otomatis menyesuaikan saldo, serta ekspor laporan PDF.</p>
                     </div>
                     <button onclick="exportProfessionalPDF()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-2 shrink-0">
-                        <i class="fa-solid fa-file-pdf"></i> Export Riwayat PDF Profesional
+                        <i class="fa-solid fa-file-pdf"></i> Unduh & Arsip PDF
                     </button>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                     <div class="relative sm:col-span-2">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted text-xs"></i>
                         <input type="text" id="history-search" oninput="renderHistoryTable()" placeholder="Cari nama anggota, keterangan, atau tanggal..." class="w-full pl-9 pr-4 py-2.5 rounded-xl theme-input border text-xs sm:text-sm">
@@ -624,6 +609,9 @@
                         <option value="PENYETORAN">Penyetoran Kas</option>
                         <option value="POTONG_TABUNGAN">Potong / Mutasi Tabungan</option>
                         <option value="KAS_KELUAR">Kas Keluar</option>
+                    </select>
+                    <select id="history-filter-member" onchange="renderHistoryTable()" class="px-3.5 py-2.5 rounded-xl theme-input border text-xs sm:text-sm font-bold">
+                        <option value="ALL">Semua Anggota</option>
                     </select>
                 </div>
 
@@ -659,7 +647,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b theme-border pb-3">
                         <div>
                             <h2 id="cal-header-label" class="text-lg font-extrabold">Desember 2026</h2>
-                            <p class="text-xs theme-muted">Klik tanggal pada kalender untuk melihat atau mengeksekusi penyetoran.</p>
+                            <p class="text-xs theme-muted">Klik tanggal pada kalender untuk melihat detail jadwal atau mengeksekusi penyetoran otomatis.</p>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <button onclick="shiftCalendarMonth(-1)" class="w-9 h-9 rounded-xl theme-subtle border flex items-center justify-center"><i class="fa-solid fa-chevron-left text-xs"></i></button>
@@ -744,7 +732,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h2 class="text-lg font-extrabold">Manajemen Anggota & Saldo Tabungan</h2>
-                        <p class="text-xs theme-muted">Kelola data anggota, status iuran kas periode berjalan, serta top-up / penarikan saldo tabungan.</p>
+                        <p class="text-xs theme-muted">Kelola data anggota, status iuran kas periode berjalan, serta Top-Up / Tarik saldo tabungan.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button onclick="resetPeriodPaidStatuses()" class="px-3.5 py-2 rounded-xl theme-subtle border text-xs font-bold hover:opacity-90">
@@ -831,7 +819,7 @@
                 <div class="lg:col-span-6 theme-card border rounded-2xl p-5 sm:p-6 shadow-sm space-y-5 h-fit">
                     <h3 class="text-base font-extrabold border-b theme-border pb-3">Kirim Hasil Kalkulator ke Form Pembayaran</h3>
                     <p class="text-xs theme-muted leading-relaxed">
-                        Gunakan tombol di bawah ini untuk langsung mengisi nominal pembayaran di tab <strong>Input & Riwayat</strong> dalam mode <strong>"Dari Kalkulator"</strong>.
+                        Klik tombol di bawah untuk mengisi nominal pembayaran secara otomatis di tab <strong>Input & Riwayat</strong> dalam mode <strong>"Otomatis dari Kalkulator"</strong>.
                     </p>
 
                     <div class="space-y-3">
@@ -855,49 +843,68 @@
         </section>
 
         <!-- =============================================================== -->
-        <!-- TAB 6: TEMA ELEGAN, FONT, IDENTITAS & OAUTH CLOUD               -->
+        <!-- TAB 6: PENGATURAN, TEMA, FONT, CLOUD & RESET DATA JADI NOL      -->
         <!-- =============================================================== -->
         <section id="tab-settings" class="tab-view hidden space-y-6 animate-fade-slide">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Kolom Kiri: Tema Elegan & Koleksi Font -->
+                <!-- Kolom Kiri: 7 Tema Warna Elegan & 10 Koleksi Font -->
                 <div class="lg:col-span-6 space-y-6">
-                    <!-- Pilihan 7 Tema Elegan -->
+                    <!-- Pilihan 7 Tema Warna Elegan -->
                     <div class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
                         <h3 class="text-base font-extrabold flex items-center gap-2 border-b theme-border pb-3">
-                            <i class="fa-solid fa-palette text-accent-dynamic"></i> Pilihan 7 Tema Elegan
+                            <i class="fa-solid fa-palette text-accent-dynamic"></i> Pilihan 7 Tema Warna Elegan
                         </h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="theme-cards-selector"></div>
                     </div>
 
-                    <!-- Pilihan 10 Font Profesional -->
+                    <!-- Pilihan 10 Google Fonts -->
                     <div class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
                         <h3 class="text-base font-extrabold flex items-center gap-2 border-b theme-border pb-3">
-                            <i class="fa-solid fa-font text-accent-dynamic"></i> Koleksi Font Profesional
+                            <i class="fa-solid fa-font text-accent-dynamic"></i> Pilihan 10 Tipografi Google Fonts
                         </h3>
                         <div>
-                            <label class="block text-xs font-bold theme-muted mb-1.5">Pilih Tipografi Aplikasi</label>
+                            <label class="block text-xs font-bold theme-muted mb-1.5">Pilih Font Aplikasi</label>
                             <select id="settings-font-select" onchange="changeAppFont(this.value)" class="w-full px-3.5 py-2.5 rounded-xl theme-input border text-sm font-bold">
                                 <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern Geometric)</option>
                                 <option value="'Inter', sans-serif">Inter (Clean UI Standard)</option>
                                 <option value="'Poppins', sans-serif">Poppins (Friendly Rounded)</option>
                                 <option value="'DM Sans', sans-serif">DM Sans (Minimalist Crisp)</option>
-                                <option value="'Outfit', sans-serif">Outfit (Contemporary Bold)</option>
+                                <option value="'Playfair Display', serif">Playfair Display (Luxury Serif)</option>
+                                <option value="'Montserrat', sans-serif">Montserrat (Bold Contemporary)</option>
+                                <option value="'Lora', serif">Lora (Editorial Serif)</option>
+                                <option value="'Outfit', sans-serif">Outfit (Modern Display)</option>
+                                <option value="'Roboto Mono', monospace">Roboto Mono (Financial Monospace)</option>
                                 <option value="'Space Grotesk', sans-serif">Space Grotesk (Tech Editorial)</option>
-                                <option value="'Playfair Display', serif">Playfair Display (Classic Luxury Serif)</option>
-                                <option value="'Cormorant Garamond', serif">Cormorant Garamond (High-Fashion Serif)</option>
-                                <option value="'Lora', serif">Lora (Warm Editorial Serif)</option>
-                                <option value="'JetBrains Mono', monospace">JetBrains Mono (Financial Tabular)</option>
                             </select>
                         </div>
                     </div>
+
+                    <!-- ZONA RESET DATA JADI NOL (RESET TOTAL) -->
+                    <div class="theme-card border-2 border-rose-500/40 rounded-2xl p-5 shadow-sm space-y-3">
+                        <div class="flex items-center gap-2.5 text-rose-600">
+                            <div class="w-9 h-9 rounded-xl bg-rose-500/15 flex items-center justify-center">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-extrabold">Reset Semua Data Jadi Nol</h3>
+                                <p class="text-[11px] theme-muted">Mulai pembukuan periode baru dari nol bersih dengan 2 pilihan mode aman.</p>
+                            </div>
+                        </div>
+                        <p class="text-xs theme-muted leading-relaxed">
+                            Anda dapat memilih untuk <strong>menol-kan saldo & riwayat dengan mempertahankan daftar anggota</strong>, atau melakukan <strong>reset total seluruh data termasuk daftar anggota menjadi 0</strong>.
+                        </p>
+                        <button type="button" onclick="openResetZeroModal()" class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i> Reset Data Jadi Nol
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Kolom Kanan: Identitas Komunitas, Target Iuran & OAuth Cloud -->
+                <!-- Kolom Kanan: Identitas Komunitas, 12 Mata Uang & OAuth Cloud -->
                 <div class="lg:col-span-6 space-y-6">
                     <!-- Identitas & Parameter Penyetoran -->
                     <form onsubmit="saveCommunitySettings(event)" class="theme-card border rounded-2xl p-5 shadow-sm space-y-4">
                         <h3 class="text-base font-extrabold flex items-center gap-2 border-b theme-border pb-3">
-                            <i class="fa-solid fa-building-columns text-accent-dynamic"></i> Identitas Komunitas & Parameter Setoran
+                            <i class="fa-solid fa-building-columns text-accent-dynamic"></i> Identitas Komunitas, Mata Uang & Setoran
                         </h3>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -924,12 +931,20 @@
                                 <input type="number" id="set-iuran-anggota" min="1" required class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-bold font-mono-num">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold theme-muted mb-1">Mata Uang</label>
+                                <label class="block text-xs font-bold theme-muted mb-1">Mata Uang (12 Pilihan)</label>
                                 <select id="set-currency-code" class="w-full px-3.5 py-2 rounded-xl theme-input border text-sm font-bold">
-                                    <option value="IDR">IDR - Rupiah (Rp)</option>
-                                    <option value="MYR">MYR - Ringgit (RM)</option>
-                                    <option value="SGD">SGD - Dolar Singapura (S$)</option>
+                                    <option value="IDR">IDR - Rupiah Indonesia (Rp)</option>
                                     <option value="USD">USD - Dolar Amerika ($)</option>
+                                    <option value="EUR">EUR - Euro Eropa (€)</option>
+                                    <option value="GBP">GBP - Poundsterling Inggris (£)</option>
+                                    <option value="JPY">JPY - Yen Jepang (¥)</option>
+                                    <option value="SGD">SGD - Dolar Singapura (S$)</option>
+                                    <option value="MYR">MYR - Ringgit Malaysia (RM)</option>
+                                    <option value="AUD">AUD - Dolar Australia (A$)</option>
+                                    <option value="KRW">KRW - Won Korea Selatan (₩)</option>
+                                    <option value="SAR">SAR - Riyal Arab Saudi (SAR)</option>
+                                    <option value="CAD">CAD - Dolar Kanada (C$)</option>
+                                    <option value="CHF">CHF - Franc Swiss (CHF)</option>
                                 </select>
                             </div>
                             <div>
@@ -987,8 +1002,8 @@
                                 <i class="fa-solid fa-upload mr-1"></i> Restore JSON
                                 <input type="file" accept=".json" onchange="restoreJsonBackup(event)" class="hidden">
                             </label>
-                            <button type="button" onclick="confirmResetSeedData()" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-600 text-xs font-bold">
-                                <i class="fa-solid fa-arrows-rotate mr-1"></i> Reset Data Contoh
+                            <button type="button" onclick="confirmResetSeedData()" class="px-3 py-2 rounded-xl theme-subtle border text-xs font-bold">
+                                <i class="fa-solid fa-database mr-1"></i> Muat Data Contoh
                             </button>
                         </div>
                     </div>
@@ -1015,15 +1030,85 @@
             <i class="fa-solid fa-calculator text-sm"></i><span>Hitung</span>
         </button>
         <button onclick="switchTab('settings')" data-tab="settings" class="nav-mobile flex flex-col items-center justify-center gap-1 text-[10px] font-bold">
-            <i class="fa-solid fa-sliders text-sm"></i><span>Tema</span>
+            <i class="fa-solid fa-sliders text-sm"></i><span>Atur</span>
         </button>
     </nav>
 
     <!-- =================================================================== -->
-    <!-- MODALS                                                              -->
+    <!-- MODAL UTAMA: KONFIRMASI RESET DATA JADI NOL (2 PILIHAN MODE)        -->
     <!-- =================================================================== -->
+    <div id="modal-reset-zero" class="fixed inset-0 z-[100] hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="theme-card border-2 border-rose-500/40 rounded-3xl max-w-xl w-full p-6 sm:p-7 shadow-2xl space-y-5 my-auto animate-fade-slide">
+            <div class="flex items-start justify-between gap-3 border-b theme-border pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-rose-600">Konfirmasi Reset Data Jadi Nol</h3>
+                        <p class="text-xs theme-muted">Pilih mode pembersihan data ke angka 0 di bawah ini. Tindakan ini akan langsung menyinkronkan state nol ke penyimpanan lokal & Google Drive.</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-reset-zero')" class="w-8 h-8 rounded-xl theme-subtle border flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
 
-    <!-- Modal Eksekusi Penyetoran & Simulasi Potong Tabungan -->
+            <!-- 2 Pilihan Mode Reset -->
+            <div class="space-y-3">
+                <!-- Pilihan (a) -->
+                <label class="block p-4 rounded-2xl theme-subtle border-2 cursor-pointer transition hover:opacity-95 has-[:checked]:border-rose-500 has-[:checked]:bg-rose-500/5">
+                    <div class="flex items-start gap-3">
+                        <input type="radio" name="reset_zero_mode" value="KEEP_MEMBERS" checked class="mt-1 w-4 h-4 accent-rose-600">
+                        <div class="space-y-1 text-xs">
+                            <div class="font-extrabold text-sm">
+                                (a) Nol-kan Saldo & Riwayat (Pertahankan Daftar Anggota)
+                            </div>
+                            <p class="theme-muted leading-relaxed">
+                                Mengubah saldo tabungan seluruh anggota (<strong id="reset-preview-member-count">0</strong> anggota) menjadi <strong>0</strong>, mereset status bayar menjadi <strong>Belum Bayar</strong>, menghapus seluruh riwayat transaksi (Kas Masuk = 0, Kas Keluar = 0, Saldo Akhir = 0, Kas Terkumpul = 0), serta menghapus jadwal & riwayat penyetoran, namun <strong>tetap menyimpan nama-nama anggota</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </label>
+
+                <!-- Pilihan (b) -->
+                <label class="block p-4 rounded-2xl theme-subtle border-2 cursor-pointer transition hover:opacity-95 has-[:checked]:border-rose-600 has-[:checked]:bg-rose-500/5">
+                    <div class="flex items-start gap-3">
+                        <input type="radio" name="reset_zero_mode" value="FULL_WIPE" class="mt-1 w-4 h-4 accent-rose-600">
+                        <div class="space-y-1 text-xs">
+                            <div class="font-extrabold text-sm text-rose-600">
+                                (b) Reset Total Semua Data (Kosongkan Semua ke Nol)
+                            </div>
+                            <p class="theme-muted leading-relaxed">
+                                Menghapus seluruh transaksi, jadwal penyetoran, mutasi tabungan, <strong>DAN mengosongkan daftar anggota</strong> sehingga seluruh indikator (Kas Masuk, Kas Keluar, Saldo Akhir, Kas Terkumpul, Total Tabungan, Jumlah Anggota) kembali menjadi <strong>0 bersih</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Ringkasan Dampak -->
+            <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs flex flex-wrap items-center justify-between gap-2">
+                <span class="font-semibold text-rose-600">
+                    <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Otomatis sinkron ke Google Drive jika sesi OAuth terhubung.
+                </span>
+                <span class="font-mono-num font-extrabold text-rose-600">Target Akhir: Rp 0</span>
+            </div>
+
+            <div class="flex flex-wrap justify-end gap-2 pt-2 border-t theme-border">
+                <button type="button" onclick="closeModal('modal-reset-zero')" class="px-4 py-2.5 rounded-xl theme-subtle border text-xs font-bold">
+                    Batal
+                </button>
+                <button type="button" onclick="executeResetDataToZero()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-left"></i> Konfirmasi & Reset Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL EKSEKUSI PENYETORAN & SIMULASI POTONG TABUNGAN                -->
+    <!-- =================================================================== -->
     <div id="modal-settlement" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="theme-card border rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 my-auto animate-fade-slide">
             <div class="flex items-center justify-between border-b theme-border pb-3">
@@ -1166,7 +1251,7 @@
     </div>
 
     <!-- Modal Konfirmasi Generic -->
-    <div id="modal-confirm-dialog" class="fixed inset-0 z-[90] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modal-confirm-dialog" class="fixed inset-0 z-[105] hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="theme-card border rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-triangle-exclamation"></i>
@@ -1183,7 +1268,7 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- JAVASCRIPT CORE APPLICATION & GOOGLE OAUTH 2.0 PERMANENT            -->
+    <!-- JAVASCRIPT CORE APPLICATION                                         -->
     <!-- =================================================================== -->
     <script>
         // =====================================================================
@@ -1192,8 +1277,8 @@
         window.PERMANENT_GDRIVE_CLIENT_ID = "870684493071-lil664fk9p6vbm7vicfvnfa5e10mvc47.apps.googleusercontent.com";
         const GDRIVE_SCOPES = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile";
         const GDRIVE_DB_FILENAME = "malam_kamis_iuran_db.json";
-        const LOCAL_DB_KEY = "malam_kamis_iuran_db_v2";
-        const OAUTH_SESSION_KEY = "malam_kamis_oauth_session_v2";
+        const LOCAL_DB_KEY = "malam_kamis_iuran_db_v3";
+        const OAUTH_SESSION_KEY = "malam_kamis_oauth_session_v3";
 
         let googleTokenClient = null;
         let gdriveAccessToken = null;
@@ -1208,23 +1293,31 @@
         };
 
         // =====================================================================
-        // 2. DATA MODEL & SEED DATA
+        // 2. 12 MATA UANG, 7 TEMA ELEGAN & DATA MODEL
         // =====================================================================
         const CURRENCIES = {
             IDR: { symbol: 'Rp', locale: 'id-ID', decimals: 0 },
-            MYR: { symbol: 'RM', locale: 'ms-MY', decimals: 2 },
+            USD: { symbol: '$', locale: 'en-US', decimals: 2 },
+            EUR: { symbol: '€', locale: 'de-DE', decimals: 2 },
+            GBP: { symbol: '£', locale: 'en-GB', decimals: 2 },
+            JPY: { symbol: '¥', locale: 'ja-JP', decimals: 0 },
             SGD: { symbol: 'S$', locale: 'en-SG', decimals: 2 },
-            USD: { symbol: '$', locale: 'en-US', decimals: 2 }
+            MYR: { symbol: 'RM', locale: 'ms-MY', decimals: 2 },
+            AUD: { symbol: 'A$', locale: 'en-AU', decimals: 2 },
+            KRW: { symbol: '₩', locale: 'ko-KR', decimals: 0 },
+            SAR: { symbol: 'SAR', locale: 'ar-SA', decimals: 2 },
+            CAD: { symbol: 'C$', locale: 'en-CA', decimals: 2 },
+            CHF: { symbol: 'CHF', locale: 'de-CH', decimals: 2 }
         };
 
         const ELEGANT_THEMES = [
-            { id: 'royal-emerald', name: 'Royal Emerald & Gold', swatch: '#065f46', accent2: '#d97706' },
-            { id: 'midnight-navy', name: 'Midnight Navy & Champagne', swatch: '#131e36', accent2: '#d4af37' },
-            { id: 'pearl-ivory', name: 'Pearl Ivory & Rose Gold', swatch: '#faf7f5', accent2: '#b76e79' },
-            { id: 'obsidian-slate', name: 'Obsidian Slate & Platinum', swatch: '#0f172a', accent2: '#38bdf8' },
-            { id: 'sky-serenity', name: 'Sky Serenity', swatch: '#f0f7ff', accent2: '#0284c7' },
-            { id: 'warm-sand', name: 'Warm Sand & Espresso', swatch: '#f7f3ed', accent2: '#7c4a2d' },
-            { id: 'royal-amethyst', name: 'Royal Amethyst & Silver', swatch: '#f6f4fa', accent2: '#6d28d9' }
+            { id: 'mint-emerald', name: 'Mint Emerald', swatch: '#059669', accent2: '#d1fae5' },
+            { id: 'sky-cerah', name: 'Sky Cerah', swatch: '#0284c7', accent2: '#e0f2fe' },
+            { id: 'putih-bersih', name: 'Putih Bersih', swatch: '#1e293b', accent2: '#f1f5f9' },
+            { id: 'warm-cream', name: 'Warm Cream', swatch: '#b45309', accent2: '#fef3c7' },
+            { id: 'soft-lavender', name: 'Soft Lavender', swatch: '#7c3aed', accent2: '#ede9fe' },
+            { id: 'silver-metalik', name: 'Silver Metalik', swatch: '#475569', accent2: '#e2e8f0' },
+            { id: 'charcoal-gold', name: 'Charcoal Gold', swatch: '#1b202b', accent2: '#eab308' }
         ];
 
         const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -1249,7 +1342,7 @@
                 settings: {
                     appName: 'Malam Kamis Iuran',
                     logoIcon: 'fa-moon',
-                    theme: 'royal-emerald',
+                    theme: 'mint-emerald',
                     fontFamily: "'Plus Jakarta Sans', sans-serif",
                     currency: 'IDR',
                     targetSetoran: 200000,
@@ -1257,7 +1350,7 @@
                     nextScheduleDate: thu,
                     periodNumber: 2
                 },
-                kasTerkumpul: 125000, // 5 anggota bayar @ 25.000 = 125.000 (kurang 75.000 dari target 200.000)
+                kasTerkumpul: 125000,
                 members: [
                     { id: 'm1', name: 'Ahmad Fauzi', phone: '0812-3456-7801', savings: 150000, hasPaidCurrent: true, paidViaSavings: false },
                     { id: 'm2', name: 'Budi Santoso', phone: '0812-3456-7802', savings: 120000, hasPaidCurrent: true, paidViaSavings: false },
@@ -1297,7 +1390,7 @@
 
         let db = buildDefaultDB();
         let activeTab = 'dashboard';
-        let nominalMode = 'MANUAL'; // 'MANUAL' | 'CALCULATOR'
+        let nominalMode = 'MANUAL';
         let calcExpression = '';
         let calcLastValue = 0;
         let calYear = new Date().getFullYear();
@@ -1305,7 +1398,56 @@
         let calSelectedDate = todayISO();
 
         // =====================================================================
-        // 3. INITIALIZATION & AUTO-LOGIN OAUTH PERMANEN
+        // 3. FITUR UTAMA: RESET DATA JADI NOL (2 PILIHAN MODE AMAN)
+        // =====================================================================
+        function openResetZeroModal() {
+            document.getElementById('reset-preview-member-count').textContent = db.members.length;
+            openModal('modal-reset-zero');
+        }
+
+        function executeResetDataToZero() {
+            const selectedRadio = document.querySelector('input[name="reset_zero_mode"]:checked');
+            const mode = selectedRadio ? selectedRadio.value : 'KEEP_MEMBERS';
+
+            // Nol-kan seluruh saldo kas & riwayat transaksi/jadwal/setoran
+            db.kasTerkumpul = 0;
+            db.transactions = [];
+            db.schedules = [];
+            db.settlements = [];
+            db.settings.periodNumber = 1;
+            db.settings.nextScheduleDate = nextThursdayISO();
+
+            if (mode === 'KEEP_MEMBERS') {
+                // (a) Pertahankan daftar anggota, nol-kan tabungan & status bayar jadi Belum Bayar
+                db.members = db.members.map(m => ({
+                    ...m,
+                    savings: 0,
+                    hasPaidCurrent: false,
+                    paidViaSavings: false
+                }));
+            } else {
+                // (b) Reset total semua data termasuk mengosongkan daftar anggota
+                db.members = [];
+            }
+
+            // Reset kalkulator & form aktif agar ikut bersih
+            calcClearAll();
+            resetTxForm();
+
+            closeModal('modal-reset-zero');
+
+            // Simpan ke localStorage & otomatis sinkronkan state nol ke Google Drive jika terhubung
+            saveDB(true);
+
+            if (mode === 'KEEP_MEMBERS') {
+                showToast('Saldo tabungan, kas & seluruh riwayat berhasil di-reset menjadi 0 (Daftar anggota dipertahankan).');
+            } else {
+                showToast('Reset total berhasil! Seluruh data termasuk anggota, saldo & riwayat telah dikosongkan ke 0.');
+            }
+        }
+
+        // =====================================================================
+        // 4. INITIALIZATION & GOOGLE OAUTH 2.0 PERMANENT AUTO-LOGIN
         // =====================================================================
         window.addEventListener('DOMContentLoaded', () => {
             loadLocalDB();
@@ -1314,20 +1456,16 @@
             renderThemeCards();
             calSelectedDate = db.settings.nextScheduleDate || todayISO();
 
-            // Inisialisasi Google Identity Services setelah script siap
             initGoogleIdentityServices();
 
-            // Logika Login Otomatis (Auto-Login OAuth Permanen)
             if (oauthSession.autoLoginEnabled && (oauthSession.mode === 'OAUTH' || oauthSession.mode === 'LOCAL')) {
                 document.getElementById('login-modal').classList.add('hidden');
                 if (oauthSession.mode === 'OAUTH') {
-                    // Coba perbarui token OAuth secara senyap di latar belakang
                     setTimeout(() => {
                         triggerGoogleOAuthLogin(true);
                     }, 800);
                 }
             } else {
-                // Tampilkan modal login non-blocking pertama kali
                 document.getElementById('login-modal').classList.remove('hidden');
             }
 
@@ -1416,7 +1554,7 @@
         function triggerGoogleOAuthLogin(silent = false) {
             if (!googleTokenClient) {
                 if (!silent) {
-                    showToast('Layanan Google OAuth sedang dimuat atau berjalan dalam lingkungan terbatas. Anda dapat menggunakan Mode Lokal.', 'warning');
+                    showToast('Layanan Google OAuth sedang dimuat atau berada di sandbox terbatas. Anda dapat melanjutkan dengan Mode Lokal.', 'warning');
                 }
                 return;
             }
@@ -1442,9 +1580,7 @@
                     oauthSession.userEmail = info.email || oauthSession.userEmail;
                     oauthSession.userName = info.name || info.email || 'Pengguna Google';
                 }
-            } catch (e) {
-                console.warn('Gagal mengambil profil Google:', e);
-            }
+            } catch (e) {}
         }
 
         function enterOfflineLocalMode() {
@@ -1491,19 +1627,19 @@
             if (oauthSession.mode === 'OAUTH') {
                 const connected = Boolean(gdriveAccessToken);
                 badge.innerHTML = connected
-                    ? `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> OAuth Drive Aktif`
-                    : `<span class="w-2 h-2 rounded-full bg-sky-500"></span> Auto-Login OAuth (${escapeHtml(oauthSession.userEmail || 'Tersimpan')})`;
-                pillLabel.textContent = oauthSession.userName || oauthSession.userEmail || 'Google OAuth';
+                    ? `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Google Drive Aktif`
+                    : `<span class="w-2 h-2 rounded-full bg-sky-500"></span> Auto-Login (${escapeHtml(oauthSession.userEmail || 'Tersimpan')})`;
+                pillLabel.textContent = oauthSession.userName || oauthSession.userEmail || 'OAuth';
                 if (settingsUser) settingsUser.textContent = oauthSession.userEmail || 'Akun Google OAuth';
             } else {
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Mode Lokal (${oauthSession.autoLoginEnabled ? 'Auto-Login' : 'Manual'})`;
-                pillLabel.textContent = 'Mode Lokal';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Mode Lokal`;
+                pillLabel.textContent = 'Lokal';
                 if (settingsUser) settingsUser.textContent = 'Penyimpanan Lokal (Offline)';
             }
         }
 
         // =====================================================================
-        // 4. SINKRONISASI GOOGLE DRIVE API (malam_kamis_iuran_db.json)
+        // 5. GOOGLE DRIVE API SYNC (malam_kamis_iuran_db.json & PDF)
         // =====================================================================
         async function findDriveDbFile() {
             if (!gdriveAccessToken) return null;
@@ -1524,7 +1660,6 @@
             try {
                 const fileId = await findDriveDbFile();
                 if (!fileId) {
-                    // Belum ada file di Drive -> unggah database saat ini
                     await syncToGoogleDrive(silent);
                     return;
                 }
@@ -1565,10 +1700,7 @@
                     gdriveFileId = await findDriveDbFile();
                 }
 
-                const metadata = {
-                    name: GDRIVE_DB_FILENAME,
-                    mimeType: 'application/json'
-                };
+                const metadata = { name: GDRIVE_DB_FILENAME, mimeType: 'application/json' };
                 const boundary = '-------malamkamisboundary314159';
                 const delimiter = `\r\n--${boundary}\r\n`;
                 const closeDelim = `\r\n--${boundary}--`;
@@ -1586,10 +1718,8 @@
                     ? `https://www.googleapis.com/upload/drive/v3/files/${gdriveFileId}?uploadType=multipart`
                     : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
 
-                const method = gdriveFileId ? 'PATCH' : 'POST';
-
                 const res = await fetch(url, {
-                    method,
+                    method: gdriveFileId ? 'PATCH' : 'POST',
                     headers: {
                         Authorization: `Bearer ${gdriveAccessToken}`,
                         'Content-Type': `multipart/related; boundary="${boundary}"`
@@ -1602,7 +1732,7 @@
                     if (result.id) gdriveFileId = result.id;
                     oauthSession.lastSync = new Date().toLocaleTimeString('id-ID');
                     saveOAuthSession();
-                    if (!silent) showToast('Data berhasil disinkronkan ke Google Drive!');
+                    if (!silent) showToast('Database berhasil disinkronkan ke Google Drive!');
                 } else if (res.status === 401) {
                     gdriveAccessToken = null;
                     updateOAuthStatusUI();
@@ -1629,15 +1759,13 @@
                     body: form
                 });
                 if (res.ok) {
-                    showToast(`Arsip PDF "${fileName}" juga tersimpan ke Google Drive!`);
+                    showToast(`Arsip PDF "${fileName}" juga disimpan ke Google Drive!`);
                 }
-            } catch (e) {
-                console.warn('Arsip PDF Drive dilewati:', e);
-            }
+            } catch (e) {}
         }
 
         // =====================================================================
-        // 5. TEMA ELEGAN & FONT PROFESIONAL
+        // 6. TEMA ELEGAN & FONT PROFESIONAL
         // =====================================================================
         function changeTheme(themeId) {
             db.settings.theme = themeId;
@@ -1652,11 +1780,8 @@
         }
 
         function applyAppearance() {
-            document.documentElement.setAttribute('data-theme', db.settings.theme || 'royal-emerald');
+            document.documentElement.setAttribute('data-theme', db.settings.theme || 'mint-emerald');
             document.documentElement.style.setProperty('--app-font', db.settings.fontFamily || "'Plus Jakarta Sans', sans-serif");
-
-            const quickThemeSel = document.getElementById('quick-theme-select');
-            if (quickThemeSel) quickThemeSel.value = db.settings.theme || 'royal-emerald';
 
             const fontSel = document.getElementById('settings-font-select');
             if (fontSel) fontSel.value = db.settings.fontFamily || "'Plus Jakarta Sans', sans-serif";
@@ -1692,7 +1817,7 @@
         }
 
         // =====================================================================
-        // 6. FORMATTER & NAVIGATION
+        // 7. FORMATTER & NAVIGATION
         // =====================================================================
         function formatMoney(amount) {
             const cur = CURRENCIES[db.settings.currency] || CURRENCIES.IDR;
@@ -1743,7 +1868,7 @@
                 el.style.opacity = '0';
                 el.style.transition = 'opacity 0.25s ease';
                 setTimeout(() => el.remove(), 250);
-            }, 3400);
+            }, 3500);
         }
 
         function switchTab(tabId) {
@@ -1772,7 +1897,7 @@
         }
 
         // =====================================================================
-        // 7. KALKULATOR & TOMBOL PENGATUR NOMINAL (MANUAL VS DARI KALKULATOR)
+        // 8. KALKULATOR & PENGATUR NOMINAL (MANUAL VS OTOMATIS DARI KALKULATOR)
         // =====================================================================
         function calcAppend(token) {
             if (calcExpression === '0' && token !== '.') calcExpression = '';
@@ -1784,8 +1909,10 @@
         function calcClearAll() {
             calcExpression = '';
             calcLastValue = 0;
-            document.getElementById('calc-expression-label').textContent = '';
-            document.getElementById('calc-main-display').value = '0';
+            const expEl = document.getElementById('calc-expression-label');
+            const dispEl = document.getElementById('calc-main-display');
+            if (expEl) expEl.textContent = '';
+            if (dispEl) dispEl.value = '0';
             updateCalcSplitPreview();
         }
 
@@ -1818,7 +1945,8 @@
         }
 
         function getCurrentCalcValue() {
-            const dispVal = parseFloat(document.getElementById('calc-main-display').value);
+            const dispEl = document.getElementById('calc-main-display');
+            const dispVal = dispEl ? parseFloat(dispEl.value) : 0;
             if (Number.isFinite(dispVal) && dispVal > 0) return dispVal;
             return calcLastValue || 0;
         }
@@ -1855,7 +1983,6 @@
             showToast(`Hasil kalkulator (${inp.value}) disalin!`);
         }
 
-        // Mengatur tombol mode nominal: [Input Manual] vs [Dari Kalkulator]
         function setNominalMode(mode) {
             nominalMode = mode;
             const btnManual = document.getElementById('btn-mode-manual');
@@ -1894,7 +2021,7 @@
             if (val <= 0) {
                 showToast('Hasil kalkulator masih 0, diisi dengan nominal iuran default. Buka Kalkulator untuk menghitung.', 'info');
             } else {
-                showToast(`Nominal ${formatMoney(val)} diambil dari kalkulator (${type === 'SPLIT' ? 'Bagi Rata' : 'Total'}).`);
+                showToast(`Nominal ${formatMoney(val)} diambil otomatis dari kalkulator.`);
             }
         }
 
@@ -1909,8 +2036,8 @@
                 document.getElementById('tx-form-amount').value = val;
             }
             document.getElementById('tx-form-note').value = category === 'KAS_MASUK'
-                ? `Kas Masuk (Hitung Kalkulator) - Periode #${db.settings.periodNumber}`
-                : `Pengeluaran Kas (Hitung Kalkulator)`;
+                ? `Kas Masuk (Otomatis dari Kalkulator) - Periode #${db.settings.periodNumber}`
+                : `Kas Keluar (Otomatis dari Kalkulator)`;
             showToast(`Hasil kalkulator (${formatMoney(val)}) diterapkan ke form pembayaran!`);
         }
 
@@ -1927,7 +2054,7 @@
         }
 
         // =====================================================================
-        // 8. CORE LOGIC: KAS TERKUMPUL, PENYETORAN & POTONG TABUNGAN OTOMATIS
+        // 9. LOGIKA PENYETORAN DARI KAS TERKUMPUL & POTONG TABUNGAN OTOMATIS
         // =====================================================================
         function simulateSettlement(customTarget = null) {
             const targetAmount = customTarget !== null ? Number(customTarget) : Number(db.settings.targetSetoran);
@@ -1964,7 +2091,6 @@
                 });
             }
 
-            // Dana potongan tabungan anggota yang belum bayar dialokasikan ke kas penyetoran selanjutnya
             const nextSetorKasFund = remainingKasAfterSetor + totalSavingsDeducted;
 
             return {
@@ -2125,7 +2251,6 @@
             const stlId = 'stl_' + Date.now();
             const period = db.settings.periodNumber || 1;
 
-            // 1. Potong kas terkumpul untuk penyetoran saat ini
             db.kasTerkumpul = sim.remainingKasAfterSetor;
 
             if (sim.kasUsed > 0) {
@@ -2142,14 +2267,12 @@
                 });
             }
 
-            // 2. Jika kas kurang: potong tabungan anggota belum bayar & alokasikan ke kas penyetoran selanjutnya
             sim.deductions.forEach((d, idx) => {
                 if (d.deductedAmount > 0) {
                     const mbr = db.members.find(m => m.id === d.memberId);
                     if (mbr) {
                         mbr.savings = Math.max(0, (Number(mbr.savings) || 0) - d.deductedAmount);
                     }
-                    // Alokasikan potongan tabungan ke kas untuk penyetoran selanjutnya
                     db.kasTerkumpul += d.deductedAmount;
 
                     db.transactions.unshift({
@@ -2166,7 +2289,6 @@
                 }
             });
 
-            // 3. Catat ke riwayat penyetoran
             db.settlements.unshift({
                 id: stlId,
                 date: dateStr,
@@ -2179,7 +2301,6 @@
                 deductions: sim.deductions
             });
 
-            // 4. Reset status bayar anggota untuk periode baru & majukan jadwal +7 hari
             db.members.forEach(m => {
                 m.hasPaidCurrent = false;
                 m.paidViaSavings = false;
@@ -2212,19 +2333,29 @@
         }
 
         // =====================================================================
-        // 9. CRUD TRANSAKSI PEMBAYARAN & RIWAYAT
+        // 10. CRUD TRANSAKSI PEMBAYARAN & RIWAYAT
         // =====================================================================
         function populatePaymentFormMembers() {
             const sel = document.getElementById('tx-form-member');
-            if (!sel) return;
-            const prevVal = sel.value;
-            sel.innerHTML = db.members.map(m =>
-                `<option value="${m.id}">${escapeHtml(m.name)} (${m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar'})</option>`
-            ).join('');
-            if (prevVal && db.members.some(m => m.id === prevVal)) {
-                sel.value = prevVal;
+            const filterSel = document.getElementById('history-filter-member');
+            if (sel) {
+                const prevVal = sel.value;
+                sel.innerHTML = db.members.length
+                    ? db.members.map(m => `<option value="${m.id}">${escapeHtml(m.name)} (${m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar'})</option>`).join('')
+                    : `<option value="">-- Belum ada anggota (Tambah di tab Anggota) --</option>`;
+                if (prevVal && db.members.some(m => m.id === prevVal)) {
+                    sel.value = prevVal;
+                }
             }
-            if (!document.getElementById('tx-form-date').value) {
+            if (filterSel) {
+                const prevFilter = filterSel.value;
+                filterSel.innerHTML = `<option value="ALL">Semua Anggota</option>` +
+                    db.members.map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join('');
+                if (prevFilter && (prevFilter === 'ALL' || db.members.some(m => m.id === prevFilter))) {
+                    filterSel.value = prevFilter;
+                }
+            }
+            if (document.getElementById('tx-form-date') && !document.getElementById('tx-form-date').value) {
                 document.getElementById('tx-form-date').value = todayISO();
             }
         }
@@ -2260,8 +2391,12 @@
             if (category === 'KAS_MASUK') {
                 memberId = document.getElementById('tx-form-member').value;
                 const mbr = db.members.find(m => m.id === memberId);
-                memberName = mbr ? mbr.name : 'Anggota';
-                if (mbr) mbr.hasPaidCurrent = true;
+                if (!mbr) {
+                    showToast('Silakan tambahkan anggota terlebih dahulu di tab Anggota & Tabungan.', 'warning');
+                    return;
+                }
+                memberName = mbr.name;
+                mbr.hasPaidCurrent = true;
             } else {
                 memberName = document.getElementById('tx-form-party').value.trim() || (category === 'KAS_KELUAR' ? 'Pengeluaran Komunitas' : 'Pemasukan Umum');
             }
@@ -2273,13 +2408,11 @@
                 const idx = db.transactions.findIndex(t => t.id === editId);
                 if (idx >= 0) {
                     const old = db.transactions[idx];
-                    // Rollback efek lama pada kasTerkumpul
                     if (old.category === 'KAS_MASUK' || old.category === 'PEMASUKAN_LAIN') {
                         db.kasTerkumpul = Math.max(0, db.kasTerkumpul - old.amount);
                     } else if (old.category === 'KAS_KELUAR' || old.category === 'PENYETORAN') {
                         db.kasTerkumpul += old.amount;
                     }
-                    // Terapkan efek baru
                     if (type === 'IN') {
                         db.kasTerkumpul += amount;
                     } else {
@@ -2339,7 +2472,9 @@
         }
 
         function resetTxForm() {
-            document.getElementById('edit-tx-id').value = '';
+            const editEl = document.getElementById('edit-tx-id');
+            if (!editEl) return;
+            editEl.value = '';
             document.getElementById('form-tx-heading').innerHTML = `<i class="fa-solid fa-money-bill-transfer text-accent-dynamic"></i> Penginputan Pembayaran Kas & Transaksi`;
             document.getElementById('btn-cancel-edit-tx').classList.add('hidden');
             document.getElementById('btn-submit-tx').innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Simpan Transaksi`;
@@ -2369,7 +2504,7 @@
         }
 
         // =====================================================================
-        // 10. KALENDER PENYETORAN & CRUD RIWAYAT SETORAN
+        // 11. KALENDER PENYETORAN & CRUD RIWAYAT SETORAN
         // =====================================================================
         function shiftCalendarMonth(delta) {
             calMonth += delta;
@@ -2471,7 +2606,6 @@
                 </div>
             `;
 
-            // Riwayat Penyetoran List
             const stlList = document.getElementById('settlement-records-list');
             if (!db.settlements.length) {
                 stlList.innerHTML = `<div class="py-6 text-center text-xs theme-muted">Belum ada riwayat penyetoran.</div>`;
@@ -2561,7 +2695,7 @@
         }
 
         // =====================================================================
-        // 11. CRUD ANGGOTA & TABUNGAN
+        // 12. CRUD ANGGOTA & TABUNGAN
         // =====================================================================
         function renderMembersSection() {
             const q = (document.getElementById('mbr-search-input').value || '').toLowerCase();
@@ -2576,7 +2710,7 @@
 
             const grid = document.getElementById('members-cards-grid');
             if (!filtered.length) {
-                grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs theme-muted theme-card border rounded-2xl">Tidak ada anggota yang sesuai filter.</div>`;
+                grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs theme-muted theme-card border rounded-2xl">Belum ada anggota terdaftar. Klik <strong>+ Tambah Anggota</strong> untuk menambahkan.</div>`;
                 return;
             }
 
@@ -2724,7 +2858,7 @@
         }
 
         // =====================================================================
-        // 12. EKSPOR RIWAYAT BENTUK TABEL PROFESIONAL FORMAT PDF
+        // 13. EKSPOR LAPORAN PDF TABEL PROFESIONAL (UNDUH & ARSIP PDF)
         // =====================================================================
         function exportProfessionalPDF() {
             if (!window.jspdf || !window.jspdf.jsPDF) {
@@ -2745,10 +2879,10 @@
                 .reduce((s, t) => s + (Number(t.amount) || 0), 0);
             const totalTabunganAll = db.members.reduce((s, m) => s + (Number(m.savings) || 0), 0);
 
-            // 1. KOP LAPORAN ELEGAN
-            doc.setFillColor(6, 95, 70); // Emerald Luxury Header
+            // Kop Laporan
+            doc.setFillColor(5, 150, 105);
             doc.rect(0, 0, pageWidth, 34, 'F');
-            doc.setFillColor(217, 119, 6); // Gold Accent Strip
+            doc.setFillColor(234, 179, 8);
             doc.rect(0, 34, pageWidth, 1.5, 'F');
 
             doc.setTextColor(255, 255, 255);
@@ -2762,12 +2896,12 @@
             doc.setFontSize(8.5);
             doc.text(`Dicetak: ${new Date().toLocaleString('id-ID')}  |  Periode Aktif: #${db.settings.periodNumber}`, 14, 28);
 
-            // 2. KOTAK RINGKASAN KPI (4 KOLOM)
+            // 4 Kotak Ringkasan KPI
             const kpis = [
-                { label: 'KAS TERKUMPUL', val: formatMoney(db.kasTerkumpul), color: [6, 95, 70] },
-                { label: 'TOTAL TABUNGAN', val: formatMoney(totalTabunganAll), color: [2, 132, 199] },
+                { label: 'KAS TERKUMPUL / SALDO AKHIR', val: formatMoney(db.kasTerkumpul), color: [5, 150, 105] },
+                { label: 'TOTAL TABUNGAN ANGGOTA', val: formatMoney(totalTabunganAll), color: [2, 132, 199] },
                 { label: 'TOTAL KAS MASUK', val: formatMoney(totalKasMasuk), color: [22, 163, 74] },
-                { label: 'SETORAN & KELUAR', val: formatMoney(totalKasKeluarSetor), color: [225, 29, 72] }
+                { label: 'KAS KELUAR & SETORAN', val: formatMoney(totalKasKeluarSetor), color: [225, 29, 72] }
             ];
             const boxW = (pageWidth - 28 - 9) / 4;
             kpis.forEach((k, idx) => {
@@ -2777,16 +2911,16 @@
                 doc.roundedRect(x, 40, boxW, 18, 2, 2, 'FD');
 
                 doc.setFont('helvetica', 'bold');
-                doc.setFontSize(7);
+                doc.setFontSize(6.5);
                 doc.setTextColor(100, 116, 139);
-                doc.text(k.label, x + 3, 46);
+                doc.text(k.label, x + 2.5, 46);
 
-                doc.setFontSize(9.5);
+                doc.setFontSize(9);
                 doc.setTextColor(k.color[0], k.color[1], k.color[2]);
-                doc.text(k.val, x + 3, 53.5);
+                doc.text(k.val, x + 2.5, 53.5);
             });
 
-            // 3. TABEL 1: RIWAYAT PENYETORAN & ALOKASI POTONG TABUNGAN
+            // Tabel 1: Riwayat Penyetoran
             doc.setTextColor(15, 23, 42);
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(10.5);
@@ -2804,9 +2938,9 @@
                         formatMoney(s.kasUsed),
                         formatMoney(s.totalSavingsDeducted)
                     ])
-                    : [['-', '-', '-', 'Belum ada data penyetoran', '-', '-']],
+                    : [['-', '-', '-', 'Belum ada data penyetoran', formatMoney(0), formatMoney(0)]],
                 theme: 'grid',
-                headStyles: { fillColor: [6, 95, 70], textColor: 255, fontStyle: 'bold', fontSize: 8 },
+                headStyles: { fillColor: [5, 150, 105], textColor: 255, fontStyle: 'bold', fontSize: 8 },
                 bodyStyles: { fontSize: 8, textColor: [30, 41, 59] },
                 columnStyles: {
                     0: { halign: 'center', cellWidth: 10 },
@@ -2817,7 +2951,7 @@
                 }
             });
 
-            // 4. TABEL 2: RIWAYAT MUTASI TRANSAKSI LENGKAP (KAS MASUK, KELUAR, TABUNGAN)
+            // Tabel 2: Riwayat Mutasi Transaksi Lengkap
             let nextY = doc.lastAutoTable.finalY + 9;
             if (nextY > 245) { doc.addPage(); nextY = 18; }
             doc.setFont('helvetica', 'bold');
@@ -2844,7 +2978,7 @@
                         t.note,
                         `${t.type === 'IN' ? '+' : '-'} ${formatMoney(t.amount)}`
                     ])
-                    : [['-', '-', '-', '-', 'Belum ada transaksi', '-']],
+                    : [['-', '-', '-', '-', 'Belum ada transaksi (Saldo 0)', formatMoney(0)]],
                 theme: 'striped',
                 headStyles: { fillColor: [15, 23, 42], textColor: 255, fontStyle: 'bold', fontSize: 8 },
                 bodyStyles: { fontSize: 7.8, textColor: [30, 41, 59] },
@@ -2857,7 +2991,7 @@
                 }
             });
 
-            // 5. TABEL 3: REKAPITULASI SALDO TABUNGAN & STATUS IURAN ANGGOTA
+            // Tabel 3: Saldo Tabungan Anggota
             nextY = doc.lastAutoTable.finalY + 9;
             if (nextY > 245) { doc.addPage(); nextY = 18; }
             doc.setFont('helvetica', 'bold');
@@ -2867,13 +3001,15 @@
             doc.autoTable({
                 startY: nextY + 3,
                 head: [['No', 'Nama Anggota', 'No. Telepon', 'Status Kas Periode Ini', 'Saldo Tabungan']],
-                body: db.members.map((m, i) => [
-                    i + 1,
-                    m.name,
-                    m.phone || '-',
-                    m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar',
-                    formatMoney(m.savings)
-                ]),
+                body: db.members.length
+                    ? db.members.map((m, i) => [
+                        i + 1,
+                        m.name,
+                        m.phone || '-',
+                        m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar',
+                        formatMoney(m.savings)
+                    ])
+                    : [['-', 'Belum ada anggota terdaftar', '-', '-', formatMoney(0)]],
                 foot: [['', 'TOTAL SALDO TABUNGAN SELURUH ANGGOTA', '', '', formatMoney(totalTabunganAll)]],
                 theme: 'grid',
                 headStyles: { fillColor: [180, 83, 9], textColor: 255, fontStyle: 'bold', fontSize: 8 },
@@ -2886,7 +3022,7 @@
                 }
             });
 
-            // 6. BLOK TANDA TANGAN & NOMOR HALAMAN
+            // Tanda Tangan & Footer
             nextY = doc.lastAutoTable.finalY + 14;
             if (nextY > pageHeight - 36) { doc.addPage(); nextY = 24; }
             doc.setFont('helvetica', 'normal');
@@ -2912,7 +3048,6 @@
             doc.save(fileName);
             showToast(`Laporan PDF profesional (${fileName}) berhasil diunduh!`);
 
-            // Arsipkan juga ke Google Drive jika sesi OAuth aktif
             if (gdriveAccessToken) {
                 const pdfBlob = doc.output('blob');
                 uploadPdfToGoogleDrive(pdfBlob, fileName);
@@ -2920,7 +3055,7 @@
         }
 
         // =====================================================================
-        // 13. RENDER DASHBOARD & HISTORY TABLE
+        // 14. RENDER DASHBOARD & RIWAYAT
         // =====================================================================
         function renderDashboardSection() {
             const kas = Number(db.kasTerkumpul) || 0;
@@ -2930,7 +3065,16 @@
             const totalMbr = db.members.length;
             const pct = totalMbr ? Math.round((paidCount / totalMbr) * 100) : 0;
 
+            const totalIn = db.transactions
+                .filter(t => t.category === 'KAS_MASUK' || t.category === 'PEMASUKAN_LAIN')
+                .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const totalOut = db.transactions
+                .filter(t => t.category === 'KAS_KELUAR' || t.category === 'PENYETORAN')
+                .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
             document.getElementById('kpi-kas-terkumpul').textContent = formatMoney(kas);
+            document.getElementById('kpi-total-in').textContent = formatMoney(totalIn);
+            document.getElementById('kpi-total-out').textContent = formatMoney(totalOut);
             document.getElementById('kpi-total-tabungan').textContent = formatMoney(totalSav);
             document.getElementById('kpi-target-setor').textContent = formatMoney(target);
             document.getElementById('kpi-period-num').textContent = db.settings.periodNumber || 1;
@@ -2951,31 +3095,31 @@
 
             document.getElementById('dash-next-schedule-date').textContent = formatHumanDate(db.settings.nextScheduleDate);
 
-            // Daftar status bayar anggota
             const mList = document.getElementById('dash-member-status-list');
-            mList.innerHTML = db.members.map(m => `
-                <div class="p-3 rounded-xl theme-subtle border flex items-center justify-between gap-3">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <span class="font-extrabold text-sm truncate">${escapeHtml(m.name)}</span>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${m.hasPaidCurrent ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">
-                                ${m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar'}
-                            </span>
+            mList.innerHTML = db.members.length
+                ? db.members.map(m => `
+                    <div class="p-3 rounded-xl theme-subtle border flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-extrabold text-sm truncate">${escapeHtml(m.name)}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${m.hasPaidCurrent ? 'bg-emerald-500/15 text-emerald-600' : 'bg-amber-500/15 text-amber-600'}">
+                                    ${m.hasPaidCurrent ? 'Sudah Bayar' : 'Belum Bayar'}
+                                </span>
+                            </div>
+                            <div class="text-xs theme-muted mt-0.5">
+                                Saldo Tabungan: <strong class="font-mono-num">${formatMoney(m.savings)}</strong>
+                            </div>
                         </div>
-                        <div class="text-xs theme-muted mt-0.5">
-                            Saldo Tabungan: <strong class="font-mono-num">${formatMoney(m.savings)}</strong>
+                        <div class="shrink-0">
+                            ${m.hasPaidCurrent
+                                ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 text-xs font-extrabold"><i class="fa-solid fa-check mr-1"></i>Lunas</span>`
+                                : `<button onclick="quickPayMember('${m.id}')" class="px-3.5 py-1.5 rounded-xl btn-accent text-xs font-bold shadow-sm">Bayar Kas</button>`
+                            }
                         </div>
                     </div>
-                    <div class="shrink-0">
-                        ${m.hasPaidCurrent
-                            ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-600 text-xs font-extrabold"><i class="fa-solid fa-check mr-1"></i>Lunas</span>`
-                            : `<button onclick="quickPayMember('${m.id}')" class="px-3.5 py-1.5 rounded-xl btn-accent text-xs font-bold shadow-sm">Bayar Kas</button>`
-                        }
-                    </div>
-                </div>
-            `).join('');
+                `).join('')
+                : `<div class="py-8 text-center text-xs theme-muted">Belum ada anggota terdaftar (0 anggota).</div>`;
 
-            // Mutasi terbaru
             const rList = document.getElementById('dash-recent-tx-list');
             const recent = db.transactions.slice(0, 7);
             rList.innerHTML = recent.length
@@ -2991,15 +3135,17 @@
                         </div>
                     </div>
                 `).join('')
-                : `<div class="py-8 text-center text-xs theme-muted">Belum ada mutasi transaksi.</div>`;
+                : `<div class="py-8 text-center text-xs theme-muted">Belum ada mutasi transaksi (Saldo 0).</div>`;
         }
 
         function renderHistoryTable() {
             const q = (document.getElementById('history-search')?.value || '').toLowerCase();
             const fType = document.getElementById('history-filter-type')?.value || 'ALL';
+            const fMember = document.getElementById('history-filter-member')?.value || 'ALL';
 
             const filtered = db.transactions.filter(tx => {
                 if (fType !== 'ALL' && tx.category !== fType) return false;
+                if (fMember !== 'ALL' && tx.memberId !== fMember) return false;
                 if (q && !`${tx.memberName} ${tx.note} ${tx.date}`.toLowerCase().includes(q)) return false;
                 return true;
             });
@@ -3017,8 +3163,8 @@
             if (!tbody || !mCards) return;
 
             if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs theme-muted">Tidak ada riwayat transaksi yang sesuai.</td></tr>`;
-                mCards.innerHTML = `<div class="py-8 text-center text-xs theme-muted">Tidak ada riwayat transaksi yang sesuai.</div>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs theme-muted">Tidak ada riwayat transaksi (0).</td></tr>`;
+                mCards.innerHTML = `<div class="py-8 text-center text-xs theme-muted">Tidak ada riwayat transaksi (0).</div>`;
                 return;
             }
 
@@ -3068,7 +3214,7 @@
         }
 
         // =====================================================================
-        // 14. PENGATURAN KOMUNITAS, BACKUP JSON & MODAL HELPERS
+        // 15. PENGATURAN KOMUNITAS, BACKUP JSON & MODAL HELPERS
         // =====================================================================
         function populateSettingsFields() {
             document.getElementById('set-community-name').value = db.settings.appName;
@@ -3126,13 +3272,13 @@
 
         function confirmResetSeedData() {
             openConfirmDialog(
-                'Reset Data Contoh Awal?',
-                'Seluruh data saat ini akan dikembalikan ke data simulasi awal.',
+                'Muat Data Contoh Simulasi?',
+                'Seluruh data saat ini akan diganti dengan data contoh simulasi komunitas.',
                 () => {
                     db = buildDefaultDB();
                     applyAppearance();
                     saveDB();
-                    showToast('Data berhasil direset ke contoh awal.');
+                    showToast('Data contoh simulasi berhasil dimuat.');
                 }
             );
         }
@@ -3166,4 +3312,4 @@
         }
     </script>
 </body>
-</html
+</html>
